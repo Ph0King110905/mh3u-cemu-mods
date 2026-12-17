@@ -1,7 +1,8 @@
 # Monster Hunter 3 Ultimate mods for Cemu
 
-Three custom graphic packs for the USA Wii U version with update v32.
+Four custom graphic packs for the USA Wii U version with update v32.
 
+- Hub Key Quest Markers prefixes 40 English Port Tanzia progression quest titles with **[KEY]**. [Installation instructions](HUB-KEYS.md).
 - Always Mark Large Monsters shows large monsters on the local map without equipment slots.
 - Free Smithy Materials v2 waives material costs while retaining the original smithy discovery checks and zenny prices.
 - Weapon Rank Guide adds estimated Port Hunter Ranks to English weapon descriptions. A question mark indicates an unverified route.
@@ -10,7 +11,7 @@ Three custom graphic packs for the USA Wii U version with update v32.
 
 1. Download this repository, then extract the ZIP.
 2. For the rank guide, run the command below from the extracted folder using Python 3. Supply the original update archive from your own v32 installation. The script builds the English resource inside the rank guide pack.
-3. Close Cemu and copy the three folders inside this repository's graphicPacks folder into your Cemu graphicPacks folder.
+3. Close Cemu and copy the folders for the packs you have prepared inside this repository's graphicPacks folder into your Cemu graphicPacks folder.
 4. Start Cemu, open Options → Graphic packs → Monster Hunter 3 Ultimate → Mods, and enable the packs you want.
 
 ```powershell

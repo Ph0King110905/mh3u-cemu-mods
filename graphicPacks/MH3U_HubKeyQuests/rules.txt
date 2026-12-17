@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Hub Key Quest Markers
+path = Monster Hunter 3 Ultimate/Mods/Hub Key Quest Markers
+description = Adds a key marker before the English titles of progression quests at the Port Tanzia quest counter. USA v32.
+version = 7
