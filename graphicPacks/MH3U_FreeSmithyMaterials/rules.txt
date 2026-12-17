@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Free Smithy Materials v2
+path = Monster Hunter 3 Ultimate/Mods/Free Smithy Materials v2
+description = Waives recipe material checks and collection at the smithy. Original recipes are displayed. Normal discovery and zenny costs apply. USA v32.
+version = 7

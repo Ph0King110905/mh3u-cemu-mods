@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Always Mark Large Monsters
+path = Monster Hunter 3 Ultimate/Mods/Always Mark Large Monsters
+description = Uses the Autotracker result when drawing the local hunter's monster map markers. USA v32.
+version = 7

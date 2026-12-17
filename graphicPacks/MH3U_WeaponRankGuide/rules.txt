@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Weapon Rank Guide
+path = Monster Hunter 3 Ultimate/Mods/Weapon Rank Guide
+description = English weapon details show estimated earliest Port HR to forge or upgrade with documented multiplayer materials. Includes listed official events. ? means unverified. US v32.
+version = 7
