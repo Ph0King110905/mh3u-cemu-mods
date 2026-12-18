@@ -1,0 +1,17 @@
+[Definition]
+titleIds = 0005000010118300
+name = Automatic Pouch Restock
+path = Monster Hunter 3 Ultimate/Mods/Automatic Pouch Restock
+description = USA v32. In town press Minus + L + R (Xbox View + LB + RB) to save or replace your current pouch. Blademaster and Gunner loadouts persist across restarts by hunter name. On quest return, store extras and refill the saved slots. A full box can cause a skipped restock.
+version = 7
+
+[Default]
+$free = 0
+
+[Preset]
+name = From item box
+$free = 0
+
+[Preset]
+name = Free refill
+$free = 1
