@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Quest Clear Shortcut
+path = Monster Hunter 3 Ultimate/Mods/Quest Clear Shortcut
+description = USA v32 test build. In a hunt or delivery quest, press GamePad Plus + L + R + B together (Xbox Start + LB + RB + A on the default layout). For solo or private co-op with friends.
+version = 7
