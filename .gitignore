@@ -1,2 +1,4 @@
 *.arc
 __pycache__/
+DamageNumbers/DamageNumbers.exe
+DamageNumbers/DamageNumbers.txt

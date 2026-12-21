@@ -1,11 +1,12 @@
 # Monster Hunter 3 Ultimate mods for Cemu
 
-Eight custom graphic packs for the USA Wii U version with update v32.
+Nine custom graphic packs for the USA Wii U version with update v32.
 
 - Radial Item Wheel gives you 32 shortcuts with live pouch counts and MH3U icons. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Radial-Item-Wheel-USA-v32.zip).
 - Great Sword - True Charged Slash adds a forward tackle and a two-hit finisher with animations adapted from Monster Hunter World. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r2.zip).
 - Automatic Pouch Restock restores your saved pouch after each quest and remembers it across game restarts. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Automatic-Pouch-Restock-USA-v32.zip).
 - Quest Clear Shortcut lets you finish an active hunt or delivery quest with a controller shortcut. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Quest-Clear-Shortcut-USA-v32.zip).
+- Damage Numbers shows the damage of each hit where it lands on the monster. Prototype. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Damage-Numbers-USA-v32.zip).
 - Hub Key Quest Markers prefixes 40 English Port Tanzia progression quest titles with **[KEY]**. [Installation instructions](HUB-KEYS.md).
 - Always Mark Large Monsters shows large monsters on the local map without equipment slots.
 - Free Smithy Materials v2 waives material costs while retaining the original smithy discovery checks and zenny prices.
@@ -63,9 +64,19 @@ The mod remembers one Blademaster pouch and one Gunner pouch per hunter name on 
 
 The shortcut starts quest completion immediately. Use it solo or in a private group where everyone wants to finish the quest. Live multiplayer sync still needs testing.
 
+## Damage Numbers
+
+[Download the ZIP for Windows x64](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Damage-Numbers-USA-v32.zip) · [Instructions](DamageNumbers/README.txt) · [Overlay source](DamageNumbers/DamageNumbers.cs)
+
+1. Close Cemu and extract the ZIP. Copy `MH3U_DamageNumbers` from the extracted `graphicPacks` folder into Cemu's `graphicPacks` folder. For a portable install, use `portable/graphicPacks`. Keep the `DamageNumbers` folder anywhere you like.
+2. In Cemu, open Options > Graphic packs > Monster Hunter 3 Ultimate > Mods and enable **Damage Numbers**. Close Cemu.
+3. Run `DamageNumbers/DamageNumbers.exe`. The first time, choose `Cemu.exe` and your game file. It can create a **Play MH3U** desktop shortcut that starts the game and the numbers together.
+
+Orange and yellow are strong hits, white is normal and grey is weak. Small blue numbers come from other hunters, bombs and other sources. The pack records hits without changing damage. Multiplayer and underwater use are untested.
+
 ## Restore
 
-For the wheel, follow the [Radial Item Wheel instructions](#radial-item-wheel) above so you also install its Windows display.
+For the wheel and Damage Numbers, follow their instructions above so you also install the Windows display.
 
 1. Download this repository, then extract the ZIP.
 2. For the rank guide, run the command below from the extracted folder using Python 3. Supply the original update archive from your own v32 installation. The script builds the English resource inside the rank guide pack.

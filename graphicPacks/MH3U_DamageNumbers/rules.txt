@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Damage Numbers
+path = Monster Hunter 3 Ultimate/Mods/Damage Numbers
+description = USA v32 prototype. Records each hit on a monster for the DamageNumbers.exe overlay. Does not change damage. Run DamageNumbers.exe alongside Cemu to see the numbers.
+version = 7
