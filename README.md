@@ -1,13 +1,24 @@
 # Monster Hunter 3 Ultimate mods for Cemu
 
-Six custom graphic packs for the USA Wii U version with update v32.
+Seven custom graphic packs for the USA Wii U version with update v32.
 
+- Great Sword - True Charged Slash adds a forward tackle and a two-hit finisher with animations adapted from Monster Hunter World. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r2.zip).
 - Automatic Pouch Restock restores your saved pouch after each quest and remembers it across game restarts. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Automatic-Pouch-Restock-USA-v32.zip).
 - Quest Clear Shortcut lets you finish an active hunt or delivery quest with a controller shortcut. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Quest-Clear-Shortcut-USA-v32.zip).
 - Hub Key Quest Markers prefixes 40 English Port Tanzia progression quest titles with **[KEY]**. [Installation instructions](HUB-KEYS.md).
 - Always Mark Large Monsters shows large monsters on the local map without equipment slots.
 - Free Smithy Materials v2 waives material costs while retaining the original smithy discovery checks and zenny prices.
 - Weapon Rank Guide adds estimated Port Hunter Ranks to English weapon descriptions. A question mark indicates an unverified route.
+
+## Great Sword - True Charged Slash
+
+1. Close Cemu and extract the [Great Sword ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r2.zip). Copy `MH3U_TrueChargedSlash` from the extracted `graphicPacks` folder into Cemu's `graphicPacks` folder. For a portable install, use `portable/graphicPacks`. If you have an older build, move its folder outside `graphicPacks` first.
+2. Open Cemu > Options > Graphic packs > Monster Hunter 3 Ultimate > Mods and enable **Great Sword - True Charged Slash**. The final hit defaults to 1.60x. You can also choose 1.35x or 1.85x.
+3. Equip a Great Sword and try a solo quest on land. Hold charge and tap wide slash to tackle forward. Keep holding charge through the tackle, then tap wide slash again during the strong charge. Keep holding through the second tackle and release the final charge for both hits.
+
+You can also tackle during recovery from a forward roll with the sword drawn. To reach the finisher without tackling, hold charge again during recovery from a Strong Charged Slash.
+
+Revision 2 includes the converted motions. You can use it without installing World or Blender. Only the local hunter has been tested on land. Multiplayer sync and underwater combat are untested. Disable the pack to restore the original moves.
 
 ## Automatic Pouch Restock
 
@@ -38,4 +49,4 @@ The shortcut starts quest completion immediately. Use it solo or in a private gr
 py build_rank_guide.py "C:\path\to\mlc01\usr\title\0005000e\10118300\content\nativeCafe\arc\ID\ID_lb_eng.arc"
 ```
 
-Automatic Pouch Restock, Quest Clear Shortcut, Always Mark Large Monsters, and Free Smithy Materials work directly from the repository. For the multiplayer bundle, Event Quest Fix, and FPS pack, use [MH3U Revival](https://github.com/Matt-Wood-23/mh3u-revival). Rank estimates use [MH3U Database](https://github.com/dbooga/MonsterHunter3UDatabase) and the [Port quest listings](https://www.monsterhunterwiki.org/wiki/MH3U/Quests/Port_Quests).
+Great Sword - True Charged Slash, Automatic Pouch Restock, Quest Clear Shortcut, Always Mark Large Monsters, and Free Smithy Materials work directly from the repository. For the multiplayer bundle, Event Quest Fix, and FPS pack, use [MH3U Revival](https://github.com/Matt-Wood-23/mh3u-revival). Rank estimates use [MH3U Database](https://github.com/dbooga/MonsterHunter3UDatabase) and the [Port quest listings](https://www.monsterhunterwiki.org/wiki/MH3U/Quests/Port_Quests).

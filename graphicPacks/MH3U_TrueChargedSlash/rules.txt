@@ -1,0 +1,21 @@
+[Definition]
+titleIds = 0005000010118300
+name = Great Sword - True Charged Slash
+path = Monster Hunter 3 Ultimate/Mods/Great Sword - True Charged Slash
+description = USA v32 solo test with World Great Sword motions and forward tackle travel. Tap wide slash during a charge or a drawn roll recovery. Hold charge through the side blow to advance one stage. After a Strong Charged Slash, hold your charge button again during recovery. Release the third charge for a light slash and an automatic heavy finisher. Select the final hit multiplier below.
+version = 7
+
+[Default]
+$finisher = 1.60
+
+[Preset]
+name = Standard (1.60x)
+$finisher = 1.60
+
+[Preset]
+name = Lower (1.35x)
+$finisher = 1.35
+
+[Preset]
+name = Higher (1.85x)
+$finisher = 1.85
