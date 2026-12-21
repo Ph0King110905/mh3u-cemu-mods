@@ -1,7 +1,8 @@
 # Monster Hunter 3 Ultimate mods for Cemu
 
-Seven custom graphic packs for the USA Wii U version with update v32.
+Eight custom graphic packs for the USA Wii U version with update v32.
 
+- Radial Item Wheel gives you 32 shortcuts with live pouch counts and MH3U icons. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Radial-Item-Wheel-USA-v32.zip).
 - Great Sword - True Charged Slash adds a forward tackle and a two-hit finisher with animations adapted from Monster Hunter World. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r2.zip).
 - Automatic Pouch Restock restores your saved pouch after each quest and remembers it across game restarts. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Automatic-Pouch-Restock-USA-v32.zip).
 - Quest Clear Shortcut lets you finish an active hunt or delivery quest with a controller shortcut. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Quest-Clear-Shortcut-USA-v32.zip).
@@ -9,6 +10,30 @@ Seven custom graphic packs for the USA Wii U version with update v32.
 - Always Mark Large Monsters shows large monsters on the local map without equipment slots.
 - Free Smithy Materials v2 waives material costs while retaining the original smithy discovery checks and zenny prices.
 - Weapon Rank Guide adds estimated Port Hunter Ranks to English weapon descriptions. A question mark indicates an unverified route.
+
+## Radial Item Wheel
+
+[Download the wheel ZIP for Windows x64](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Radial-Item-Wheel-USA-v32.zip) · [Controls and starter pages](ItemWheel/README.txt) · [Display source](ItemWheel/ItemWheel.cs)
+
+1. Close Cemu. Extract the ZIP and copy the `ItemWheel` and `portable` folders into the folder containing `Cemu_release.exe`. Merge the folders. If you already have the earlier wheel, replace only `ItemWheel/ItemWheel.exe` to keep your shortcuts.
+2. In Cemu, open Options > Graphic packs > Monster Hunter 3 Ultimate > Mods and enable **Radial Item Wheel**. Use the Wii U GamePad profile.
+3. Start MH3U, then run `ItemWheel/ItemWheel.exe` each time you play. The display closes with Cemu. It reads the English USA v32 update's icons locally and uses drawn symbols if they are unavailable.
+
+| While on a quest | Action |
+| --- | --- |
+| Hold L (Xbox LB) | Open the wheel above the item bar |
+| Aim the right stick, then center it while holding L | Use the highlighted item once |
+| Release L before centering | Cancel |
+| Tap a D-pad direction while holding L | Switch between four pages |
+| Select an item on the normal bar, then hold L, aim and click the right stick | Assign the item to that slot |
+
+The wheel uses items in your pouch and does no crafting. It saves the 32 shortcuts in the pack's `patch_wheel.asm`. Disable the pack when playing without the display because shortcuts can still activate. Multiplayer and underwater use are untested.
+
+The standalone ZIP includes the display executable. To build it yourself from this repository, open PowerShell in the repository's `ItemWheel` folder and run the following command with the .NET Framework 4.x compiler installed.
+
+```powershell
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /r:System.Drawing.dll /r:System.Windows.Forms.dll /out:ItemWheel.exe ItemWheel.cs
+```
 
 ## Great Sword - True Charged Slash
 
@@ -39,6 +64,8 @@ The mod remembers one Blademaster pouch and one Gunner pouch per hunter name on 
 The shortcut starts quest completion immediately. Use it solo or in a private group where everyone wants to finish the quest. Live multiplayer sync still needs testing.
 
 ## Restore
+
+For the wheel, follow the [Radial Item Wheel instructions](#radial-item-wheel) above so you also install its Windows display.
 
 1. Download this repository, then extract the ZIP.
 2. For the rank guide, run the command below from the extracted folder using Python 3. Supply the original update archive from your own v32 installation. The script builds the English resource inside the rank guide pack.

@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Radial Item Wheel
+path = Monster Hunter 3 Ultimate/Mods/Radial Item Wheel
+description = USA v32. Run ItemWheel.exe alongside Cemu for the display. In a hunt, hold L and aim the right stick. Center it to use, or let go of L first to cancel. D-pad changes page. Click the aimed stick to bind the selected pouch item. No crafting.
+version = 7

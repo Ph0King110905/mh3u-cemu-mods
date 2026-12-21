@@ -1,0 +1,118 @@
+9|Potion|25|2
+10|Mega Potion|25|2
+11|Nutrients|25|6
+12|Mega Nutrients|25|6
+13|Antidote|25|3
+14|Immunizer|25|4
+15|Dash Juice|25|4
+16|Mega Dash Juice|25|4
+17|Demondrug|25|1
+18|Mega Demondrug|25|1
+19|Might Pill|36|1
+20|Armorskin|25|7
+21|Mega Armorskin|25|7
+22|Adamant Pill|36|7
+23|Cool Drink|25|0
+24|Hot Drink|25|1
+25|Cleanser|25|6
+26|Psychoserum|25|7
+27|Herbal Medicine|36|0
+28|Max Potion|36|4
+29|Ancient Potion|36|1
+31|Energy Drink|25|4
+32|Air Philter|25|6
+33|Mega Air Philter|25|6
+36|Lifepowder|36|0
+46|Raw Meat|4|1
+47|Poisoned Meat|4|5
+48|Tinged Meat|4|4
+49|Drugged Meat|4|6
+50|Rare Steak|4|7
+51|Well-done Steak|4|7
+52|Burnt Meat|4|10
+53|Hot Meat|4|1
+54|Chilled Meat|4|6
+57|Boomerang|41|4
+58|Throwing Knife|39|0
+59|Poison Knife|39|5
+60|Sleep Knife|39|6
+61|Paralysis Knife|39|4
+62|Tranq Knife|39|1
+64|Paintball|2|8
+65|Flash Bomb|2|4
+66|Sonic Bomb|2|10
+70|Dung Bomb|9|4
+71|Smoke Bomb|1|0
+72|Poison Smoke Bmb|1|5
+73|Farcaster|1|2
+74|Tranq Bomb|2|1
+75|Oxygen Supply|36|6
+79|Pitfall Trap|22|2
+80|Shock Trap|22|5
+83|Barrel Bomb S|3|4
+84|Barrel Bomb S +|3|4
+85|Barrel Bomb L|3|1
+86|Barrel Bomb L +|3|1
+87|Bounce Bomb|3|3
+88|Bounce Bomb +|3|3
+89|Felvine Bomb|3|8
+135|UW Ballista Ammo|27|3
+146|Worm|5|10
+148|Mega Fishing Fly|5|8
+149|Frog|5|3
+150|Whetfish Bait|5|4
+151|Sushifish Bait|5|4
+152|Tuna Bait|5|6
+154|Goldenfish Bait|5|4
+155|Burst Bait|5|1
+157|Old Pickaxe|17|10
+158|Iron Pickaxe|17|0
+159|Mega Pickaxe|17|4
+160|Old Bug Net|14|10
+161|Bug Net|14|0
+162|Mega Bug Net|14|4
+163|Fishing Harpoon|49|6
+164|Mega Harpoon|49|6
+165|BBQ Spit|20|1
+166|Double BBQ Spit|20|4
+167|Whetstone|8|4
+168|Binoculars|12|0
+170|Field Horn|31|4
+171|Health Horn|31|2
+172|Antidote Horn|31|3
+173|Demon Horn|31|1
+174|Armor Horn|31|7
+176|Herb|16|2
+177|Antidote Herb|16|3
+185|Airweed|16|3
+191|Toadstool|13|5
+192|Exciteshroom|13|5
+197|Might Seed|19|1
+198|Adamant Seed|19|7
+208|Nulberry|19|3
+213|Stone|28|10
+245|Whetfish|6|4
+246|Sushifish|6|7
+253|Glutton Tuna|6|7
+267|Bitterbug|21|3
+1011|First-aid Med|25|2
+1012|Ration|4|7
+1014|Mini Whetstone|8|4
+1015|EZ Shock Trap|22|5
+1016|EZ Flash Bomb|2|3
+1017|EZ Sonic Bomb|2|13
+1018|EZ Max Potion|36|3
+1019|EZ Pitfall Trap|22|3
+1020|Mini Oxy Supply|36|6
+1021|EZ Barrel Bomb L|3|3
+1022|Ballista Ammo|27|10
+1023|Ballista Binder|27|4
+1026|Anti-dragon Bomb|3|4
+1027|Torch|48|1
+1244|BBQ with Mask|20|6
+1245|Sharpen w/ Mask|8|6
+1246|Return via Mask|1|6
+1277|Deodorant|1|6
+1515|Dust of Life|36|12
+1523|Fish with mask|5|2
+1530|Tanzia Chips|36|7
