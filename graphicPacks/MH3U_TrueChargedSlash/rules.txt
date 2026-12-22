@@ -2,7 +2,7 @@
 titleIds = 0005000010118300
 name = Great Sword - True Charged Slash
 path = Monster Hunter 3 Ultimate/Mods/Great Sword - True Charged Slash
-description = World and Classic styles r3 for USA v32. In town with GS equipped hold L stick click and press Up for World (default), Down for Classic. Hold attack again after overhead for Strong and again for True. Tap wide during charge or drawn roll recovery to tackle. Wide after tackle or Strong sweeps. Finisher multiplier below.
+description = World and Classic styles r4 for USA v32. True Charged Slash has heavier hitstop on the final hit. In town with GS equipped hold L stick click and press Up for World (default), Down for Classic. Hold attack again after overhead for Strong and again for True. Tap wide during charge or drawn roll recovery to tackle. Wide after tackle or Strong sweeps. Finisher multiplier below.
 version = 7
 
 [Default]

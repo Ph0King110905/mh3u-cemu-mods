@@ -3,7 +3,7 @@
 Eight custom graphic packs for the USA Wii U version with update v32.
 
 - Radial Item Wheel gives you 32 shortcuts with live pouch counts and MH3U icons. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Radial-Item-Wheel-USA-v32.zip).
-- Great Sword - True Charged Slash r3 adds World-style grounded combos, roll tackles, and a two-hit finisher. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r3.zip).
+- Great Sword - True Charged Slash r4 adds heavier hitstop to the World-style finisher. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r4.zip).
 - Automatic Pouch Restock restores your saved pouch after each quest and remembers it across game restarts. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Automatic-Pouch-Restock-USA-v32.zip).
 - Quest Clear Shortcut lets you finish an active hunt or delivery quest with a controller shortcut. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Quest-Clear-Shortcut-USA-v32.zip).
 - Hub Key Quest Markers prefixes 40 English Port Tanzia progression quest titles with **[KEY]**. [Installation instructions](HUB-KEYS.md).
@@ -37,9 +37,11 @@ The standalone ZIP includes the display executable. To build it yourself from th
 
 ## Great Sword - True Charged Slash
 
-[Download Great Sword r3 for USA v32](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r3.zip)
+[Download Great Sword r4 for USA v32](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r4.zip)
 
-Revision 3 adds selectable World and Classic styles, smoother charge transitions, a wider shoulder tackle, and more forward travel on True Charged Slash. You can now tackle out of both forward and side rolls.
+In World style, the final blow of True Charged Slash now pauses for about 0.4 seconds on contact. The first hit, missed swings, damage multipliers and forward travel are unchanged. Classic style is unaffected.
+
+Revision 4 includes selectable World and Classic styles, smoother charge transitions, a wider shoulder tackle, and more forward travel on True Charged Slash. You can tackle out of both forward and side rolls.
 
 1. Close Cemu. Copy `MH3U_TrueChargedSlash` from the ZIP's `graphicPacks` folder into your Cemu `graphicPacks` folder. Portable installations use `portable/graphicPacks`. Replace the two existing files if upgrading.
 2. Open Cemu > Options > Graphic packs > Monster Hunter 3 Ultimate > Mods and enable **Great Sword - True Charged Slash**. The final hit defaults to 1.60x. You can also choose 1.35x or 1.85x.

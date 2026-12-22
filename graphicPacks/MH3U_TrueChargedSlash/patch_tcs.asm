@@ -2044,6 +2044,60 @@ _gsHeavyDistance:
 .float 138.62288138
 .float 138.62288138
 .float 138.62288138
+
+; World GS: give the final TCS blow native heavy hitstop on contact.
+; 3 = slow, 4 = stop. Route only resolved contacts from our own GS hitbox.
+; r9 and r11 are scratch here. Restore the displaced CR0 comparison.
+_gsImpact:
+cmplwi r0, 3
+beq _gsImpactCheck
+cmplwi r0, 4
+bne _gsImpactReturn
+_gsImpactCheck:
+addi r11, r8, 0x9D0
+cmplw r4, r11
+bne _gsImpactReturn
+cmplwi r12, 1
+blt _gsImpactReturn
+cmplwi r12, 6
+bgt _gsImpactReturn
+lis r11, _style@ha
+lwz r11, _style@l(r11)
+cmpwi r11, 1
+bne _gsImpactReturn
+lbz r11, 2(r8)
+cmpwi r11, 0
+bne _gsImpactReturn
+lbz r11, 0x3E(r8)
+cmpwi r11, 4
+bne _gsImpactReturn
+lbz r11, 0x43(r8)
+cmpwi r11, 4
+bne _gsImpactReturn
+lhz r11, 0x44(r8)
+cmpwi r11, 28
+bne _gsImpactReturn
+lhz r11, 0x40(r8)
+cmpwi r11, 33
+bne _gsImpactReturn
+lis r9, 0x1020
+lwz r9, -0x2464(r9)
+cmpwi r9, 0
+beq _gsImpactReturn
+lbz r11, 0x49(r9)
+cmpwi r11, 3
+bne _gsImpactReturn
+lbz r9, 0x4B(r9)
+lbz r11, 0x3C(r8)
+cmplw r9, r11
+bne _gsImpactReturn
+li r0, 4
+li r12, 6
+_gsImpactReturn:
+cmplwi r0, 3
+b 0x021280D4
+0x021280D0 = b _gsImpact
+
 _gsHistory:
 .uint 0
 .uint 0
