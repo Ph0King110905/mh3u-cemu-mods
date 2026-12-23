@@ -1,0 +1,21 @@
+[Definition]
+titleIds = 0005000010118300
+name = Long Sword - Special Sheathe, Iai and Helm Breaker
+path = Monster Hunter 3 Ultimate/Mods/Long Sword - Special Sheathe, Iai and Helm Breaker
+description = USA v32 solo test, land only. World controls: ZR (Xbox RT) is the spirit button while a Long Sword is drawn; R (RB) still works too. On an Xbox pad: RT+A during or just after any attack for Special Sheathe, then Y or B for Iai Slash or RT again for Iai Spirit Slash (counters an attack that touches you for most of the slash, and also when RT is pressed just after the touch). RT+Y for a run-up into Spirit Thrust: steer with the left stick, dodge to stop. If it hits while the gauge is white, yellow or red, it spends one colour on a Helm Breaker. In the air, steer with the left stick or let it turn gently towards the monster; a leap that hits is followed by eight quick slices. Early presses are remembered. Uses the motions already in the game.
+version = 7
+
+[Default]
+$damage = 1.0
+
+[Preset]
+name = Standard damage
+$damage = 1.0
+
+[Preset]
+name = Lower damage (0.8x)
+$damage = 0.8
+
+[Preset]
+name = Higher damage (1.25x)
+$damage = 1.25

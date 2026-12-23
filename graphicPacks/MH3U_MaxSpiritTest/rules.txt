@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = TEST - Long Sword Always Max Red Spirit Gauge
+path = Monster Hunter 3 Ultimate/Mods/TEST - Long Sword Always Max Red Spirit Gauge
+description = USA v32. For testing only: your Long Sword's spirit gauge is always full and always red, even after spirit moves spend it. Turn it off for normal play.
+version = 7

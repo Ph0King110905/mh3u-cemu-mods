@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Full Map From The Start
+path = Monster Hunter 3 Ultimate/Mods/Full Map From The Start
+description = USA v32. Shows the whole local map as soon as you enter any hunting area, without picking up the Map from the supply box. Display only: no item or skill is added. Special arenas that never have a map still have none.
+version = 7

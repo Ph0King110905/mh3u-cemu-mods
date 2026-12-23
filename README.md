@@ -1,14 +1,18 @@
 # Monster Hunter 3 Ultimate mods for Cemu
 
-Nine custom graphic packs for the USA Wii U version with update v32.
+Thirteen custom graphic packs for the USA Wii U version with update v32.
 
 - Radial Item Wheel gives you 32 shortcuts with live pouch counts and MH3U icons. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Radial-Item-Wheel-USA-v32.zip).
 - Great Sword - True Charged Slash r4 adds heavier hitstop to the World-style finisher. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r4.zip).
 - Automatic Pouch Restock restores your saved pouch after each quest and remembers it across game restarts. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Automatic-Pouch-Restock-USA-v32.zip).
 - Quest Clear Shortcut lets you finish an active hunt or delivery quest with a controller shortcut. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Quest-Clear-Shortcut-USA-v32.zip).
 - Damage Numbers shows the damage of each hit where it lands on the monster. Prototype. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Damage-Numbers-USA-v32.zip).
+- Long Sword - Special Sheathe, Iai and Helm Breaker adds World-style moves to the Long Sword. [Controls](#long-sword)
+- Endless Whetstones and Tools keeps your whetstones when you sharpen and stops pickaxes, bug nets and harpoons from breaking.
+- Full Map From The Start shows the whole local map without picking up the Map.
+- TEST - Long Sword Always Max Red Spirit Gauge keeps the gauge full and red. For testing only.
 - Hub Key Quest Markers prefixes 40 English Port Tanzia progression quest titles with **[KEY]**. [Installation instructions](HUB-KEYS.md).
-- Always Mark Large Monsters shows large monsters on the local map without equipment slots.
+- Always Mark Large Monsters shows large monsters on the local map without equipment slots. A marker flashes when that monster is weak enough to capture.
 - Free Smithy Materials v2 waives material costs while retaining the original smithy discovery checks and zenny prices.
 - Weapon Rank Guide adds estimated Port Hunter Ranks to English weapon descriptions. A question mark indicates an unverified route.
 
@@ -87,6 +91,22 @@ The shortcut starts quest completion immediately. Use it solo or in a private gr
 
 Orange and yellow are strong hits, white is normal and grey is weak. Small blue numbers come from other hunters, bombs and other sources. The pack records hits without changing damage. Multiplayer and underwater use are untested.
 
+## Long Sword
+
+Copy `graphicPacks/MH3U_LongSwordWorld` into Cemu's `graphicPacks` folder and enable **Long Sword - Special Sheathe, Iai and Helm Breaker**. Presets change the damage of the new moves (1.0x, 0.8x or 1.25x).
+
+Buttons below are for an Xbox pad mapped by position. While a Long Sword is drawn, RT (GamePad ZR) is the spirit button. RB (GamePad R) still works too.
+
+| Move | Input |
+| --- | --- |
+| Special Sheathe | RT + A during or just after an attack |
+| Iai Slash | Y or B in the stance |
+| Iai Spirit Slash | RT in the stance. Counters physical attacks and roars, also when pressed just after the touch |
+| Spirit Thrust | RT + Y. Three steps, steered with the left stick. Dodge to stop |
+| Helm Breaker | Follows a Spirit Thrust that hits while the gauge has a colour, and spends one colour. Steer in the air with the left stick |
+
+Leave the stance with a dodge. The pack uses motions already in the game. Solo and on land only: multiplayer and underwater use are untested. The stance was fitted to the hunter's skeleton, so some armor may clip.
+
 ## Restore
 
 For the wheel and Damage Numbers, follow their instructions above so you also install the Windows display.
@@ -100,4 +120,4 @@ For the wheel and Damage Numbers, follow their instructions above so you also in
 py build_rank_guide.py "C:\path\to\mlc01\usr\title\0005000e\10118300\content\nativeCafe\arc\ID\ID_lb_eng.arc"
 ```
 
-Great Sword - True Charged Slash, Automatic Pouch Restock, Quest Clear Shortcut, Always Mark Large Monsters, and Free Smithy Materials work directly from the repository. For the multiplayer bundle, Event Quest Fix, and FPS pack, use [MH3U Revival](https://github.com/Matt-Wood-23/mh3u-revival). Rank estimates use [MH3U Database](https://github.com/dbooga/MonsterHunter3UDatabase) and the [Port quest listings](https://www.monsterhunterwiki.org/wiki/MH3U/Quests/Port_Quests).
+Great Sword - True Charged Slash, Automatic Pouch Restock, Quest Clear Shortcut, Always Mark Large Monsters, Free Smithy Materials, Long Sword, Endless Whetstones and Tools, and Full Map From The Start work directly from the repository. For the multiplayer bundle, Event Quest Fix, and FPS pack, use [MH3U Revival](https://github.com/Matt-Wood-23/mh3u-revival). Rank estimates use [MH3U Database](https://github.com/dbooga/MonsterHunter3UDatabase) and the [Port quest listings](https://www.monsterhunterwiki.org/wiki/MH3U/Quests/Port_Quests).

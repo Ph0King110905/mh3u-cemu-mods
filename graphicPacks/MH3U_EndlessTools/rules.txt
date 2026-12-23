@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Endless Whetstones and Tools
+path = Monster Hunter 3 Ultimate/Mods/Endless Whetstones and Tools
+description = Sharpening never uses up your whetstone, and pickaxes, bug nets and fishing harpoons never break. You still need to carry one of each. USA v32.
+version = 7
