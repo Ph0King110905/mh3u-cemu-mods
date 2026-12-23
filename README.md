@@ -101,8 +101,8 @@ Buttons below are for an Xbox pad mapped by position. While a Long Sword is draw
 | --- | --- |
 | Special Sheathe | RT + A during or just after an attack |
 | Iai Slash | Y or B in the stance |
-| Iai Spirit Slash | RT in the stance. Counters physical attacks and roars, also when pressed just after the touch |
-| Spirit Thrust | RT + Y. Three steps, steered with the left stick. Dodge to stop |
+| Iai Spirit Slash | RT in the stance. Counters physical attacks and roars in its first 12 frames, as in World |
+| Spirit Thrust | RT + Y. A two-step run-up, steered with the left stick. Dodge to stop |
 | Helm Breaker | Follows a Spirit Thrust that hits while the gauge has a colour, and spends one colour. Steer in the air with the left stick |
 
 Leave the stance with a dodge. The pack uses motions already in the game. Solo and on land only: multiplayer and underwater use are untested. The stance was fitted to the hunter's skeleton, so some armor may clip.

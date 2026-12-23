@@ -96,8 +96,9 @@ _lsSpots:
 .float 0.0
 ; Turn by the stick, turn by the lock-on, speeds, stop distance squared, turn
 ; from and to, first slice, slice gap, follow-ups, sheathe speeds, back step;
-; counter window end, run pace, run speed far and near, near and far distance
-; squared, last frame of the shortest and of the longest run.
+; cost of a missed counter, run pace, run speed far and near, near and far distance
+; squared, last frame of the shortest and of the longest run;
+; end of the counter and of the protection, two frames less for the press itself.
 _lsH:
 .float 480.0
 .float 224.0
@@ -112,15 +113,17 @@ _lsH:
 .float 1.6
 .float 0.6
 .float -1.5
-.float 100.0
-.float 84.0
+.float 92.0
+.float 62.0
 .float 1.6
 .float 7.3
 .float 2.5
 .float 78400.0
 .float 2250000.0
-.float 24.0
+.float 34.0
 .float 43.0
+.float 18.0
+.float 20.0
 
 ; Hip stance: root joint rotation address, sword held at the hip, weights of the
 ; pose, of the scabbard and of the push into it, and how far out the sword still is.
@@ -131,11 +134,6 @@ _lsV:
 .float 0.0
 .float 0.0
 .float 0.0
-; Pressing the spirit button just after being touched still counters.
-_lsLate:
-.uint 0
-_lsCool:
-.uint 0
 _lsK:
 .float 92.0
 .float 0.05
@@ -167,6 +165,12 @@ _lsHipAt:
 .float 0.0475208
 .float -0.6629790
 .float -0.7471282
+; Where the hips are held, both feet flat on the ground, and a small rise halfway in.
+_lsHipRoot:
+.float -2.3305862
+.float 60.6280212
+.float -11.7912691
+.float 30.7000000
 ; Joint rotations of the stance, joints 1 to 19.
 _lsQB:
 .float 0.1334763
@@ -217,34 +221,34 @@ _lsQB:
 .float 0.1206335
 .float -0.0352667
 .float 0.7624095
-.float -0.0050292
-.float -0.4149987
-.float -0.1928036
-.float 0.8891443
-.float -0.3160099
-.float -0.0683985
-.float 0.6251775
-.float 0.7103608
-.float 0.6563928
-.float -0.0947687
-.float -0.0435372
-.float 0.7471759
-.float -0.1198809
-.float 0.0627339
-.float -0.4174467
-.float 0.8985718
-.float -0.3326942
-.float -0.0777390
-.float -0.2756905
-.float 0.8984798
-.float 0.7999862
-.float 0.0140214
-.float 0.0435647
-.float 0.5982705
-.float -0.2186810
-.float -0.0274843
-.float 0.3103702
-.float 0.9247127
+.float -0.0005841
+.float -0.4304590
+.float -0.1950596
+.float 0.8812811
+.float -0.3092457
+.float -0.0645917
+.float 0.6336228
+.float 0.7061991
+.float 0.6676337
+.float -0.0900199
+.float -0.0406103
+.float 0.7379108
+.float -0.1332842
+.float 0.0589200
+.float -0.4254877
+.float 0.8931539
+.float -0.3302685
+.float -0.0894483
+.float -0.2599000
+.float 0.9029805
+.float 0.7808761
+.float -0.0057581
+.float 0.0418433
+.float 0.6232564
+.float -0.2690019
+.float -0.0269676
+.float 0.3070455
+.float 0.9124877
 ; The sword arm, joints 9 to 12, with the tip just inside the scabbard.
 _lsQA:
 .float -0.1336549
@@ -1294,19 +1298,6 @@ bl _lsBegin
 lis r9, _lsParry@ha
 lwz r8, _lsParry@l(r9)
 stb r8, 8(r30)
-lis r9, _lsLate@ha
-lwz r8, _lsLate@l(r9)
-cmpwi r8, 0
-ble _lsSpFresh
-; Touched a moment ago: the late press still counters.
-li r8, 0
-stw r8, _lsLate@l(r9)
-li r8, 1
-stb r8, 8(r30)
-mr r3, r31
-li r4, 75
-bl 0x028A5E40
-_lsSpFresh:
 bl _lsGlow
 b _lsDone
 _lsSpRun:
@@ -1340,7 +1331,7 @@ addi r9, r9, _lsH@l
 lfs f1, 56(r9)
 bl _lsAt
 beq _lsSpEnd
-; The counter window is over. Without a counter the slash costs one colour.
+; Without a counter the slash costs one colour.
 lbz r9, 8(r30)
 cmpwi r9, 0
 bne _lsSpEnd
@@ -1372,14 +1363,13 @@ fmuls f0, f0, f1
 stfs f0, 0xA14(r30)
 blr
 
-; ---- Spirit Thrust: three steps. The run motion lands the right foot at frame 17 and
-; the left at 43, and the stock thrust steps through with the right and lunges. A hit with gauge colour leaps.
+; ---- Spirit Thrust: two steps. The run motion lands the left foot at frame 43, and the stock thrust steps through with the right and lunges. A hit with gauge colour leaps.
 _lsThrust:
 cmpwi r10, 0
 bne _lsThGo
 li r4, 0x3EC
 li r5, 4
-li r6, 14
+li r6, 28
 lis r7, _lsEmpty@ha
 addi r7, r7, _lsEmpty@l
 bl _lsBegin
@@ -1627,8 +1617,8 @@ b _lsDone
 
 ; ---------------------------------------------------------------- hooks
 ; An enemy attack is touching a hunter. r4 hunter, r5 attack.
-; Iai Spirit Slash, before frame 84, or its button already pressed in the stance: the attack passes and the cut is stronger.
-; In the stance without the button: the attack waits 12 frames for a late press.
+; Iai Spirit Slash, as in World: for its first 12 frames an attack passes and the cut is
+; stronger. For 2 more frames an attack passes without a counter.
 _lsCounter:
 lis r12, _lsHunter@ha
 lwz r12, _lsHunter@l(r12)
@@ -1642,8 +1632,6 @@ lbz r11, 0x3E(r12)
 cmpwi r11, 4
 bne _lsCoStock
 lhz r11, 0x40(r12)
-cmpwi r11, 0x40
-beq _lsCoStance
 cmpwi r11, 0x42
 bne _lsCoStock
 lbz r11, 7(r12)
@@ -1652,15 +1640,12 @@ beq _lsCoKind
 lfs f0, 0x2A0(r4)
 lis r11, _lsH@ha
 addi r11, r11, _lsH@l
-lfs f13, 56(r11)
+lfs f13, 92(r11)
 fcmpu cr0, f0, f13
 bge _lsCoStock
-b _lsCoKind
-_lsCoStance:
-li r10, 0
-lbz r11, 9(r12)
-cmpwi r11, 2
-beq _lsCoTouch
+lfs f13, 88(r11)
+fcmpu cr0, f0, f13
+blt _lsCoKind
 li r10, 1
 b _lsCoTouch
 _lsCoKind:
@@ -1682,21 +1667,9 @@ beq _lsCoStock
 cmplwi r11, 9
 bgt _lsCoStock
 _lsCoYes:
+; The last two frames only let the attack pass.
 cmpwi r10, 0
-beq _lsCoFull
-lis r9, _lsLate@ha
-addi r9, r9, _lsLate@l
-lwz r10, 0(r9)
-cmpwi r10, 0
-bgt _lsRet
-lwz r10, 4(r9)
-cmpwi r10, 0
-bgt _lsCoStock
-li r10, 12
-stw r10, 0(r9)
-li r10, 60
-stw r10, 4(r9)
-blr
+bne _lsRet
 _lsCoFull:
 li r11, 1
 stb r11, 8(r12)
@@ -1817,19 +1790,6 @@ lis r7, _lsV@ha
 addi r7, r7, _lsV@l
 lis r8, _lsK@ha
 addi r8, r8, _lsK@l
-; The late press runs out.
-lwz r9, 24(r7)
-cmpwi r9, 0
-ble _lsHpCool
-addi r9, r9, -1
-stw r9, 24(r7)
-_lsHpCool:
-lwz r9, 28(r7)
-cmpwi r9, 0
-ble _lsHpBegin
-addi r9, r9, -1
-stw r9, 28(r7)
-_lsHpBegin:
 li r5, 0
 lfs f4, 0x1C(r31)
 lfs f5, 8(r7)
@@ -1930,15 +1890,6 @@ fcmpu cr0, f5, f9
 ble _lsHpBase
 lwz r9, 0x234(r31)
 addi r9, r9, 0x60
-cmpwi r10, 0x44
-beq _lsHpBase
-; A deeper crouch: the hips sink, the pose keeps the feet in place.
-lis r11, _lsRootQ@ha
-addi r11, r11, _lsRootQ@l
-stw r9, 0(r11)
-lfs f0, 36(r8)
-fmuls f0, f0, f5
-stfs f0, 4(r11)
 _lsHpBase:
 stw r9, 0(r7)
 mtlr r6
@@ -2116,6 +2067,37 @@ beq _lsPoseStock
 subf r11, r11, r4
 cmplwi r11, 0xD20
 bge _lsPoseStock
+cmpwi r11, 0
+bne _lsPoseLimb
+; The hips: from where the motion has them to the fixed spot of the stance, so the
+; body neither rises nor drifts while the feet stay put.
+lis r10, _lsHipRoot@ha
+addi r10, r10, _lsHipRoot@l
+lis r11, _lsPos@ha
+addi r11, r11, _lsPos@l
+lfs f0, 8(r12)
+lfs f1, 0(r5)
+lfs f2, 0(r10)
+fsubs f2, f2, f1
+fmadds f1, f2, f0, f1
+stfs f1, 0(r11)
+lfs f1, 8(r5)
+lfs f2, 8(r10)
+fsubs f2, f2, f1
+fmadds f1, f2, f0, f1
+stfs f1, 8(r11)
+lfs f1, 4(r5)
+lfs f2, 4(r10)
+fsubs f2, f2, f1
+fmadds f1, f2, f0, f1
+fmuls f2, f0, f0
+fsubs f2, f0, f2
+lfs f3, 12(r10)
+fmadds f1, f2, f3, f1
+stfs f1, 4(r11)
+mr r5, r11
+b _lsPoseStock
+_lsPoseLimb:
 ; The joint's own number, 1 to 19.
 lbz r11, 0x33(r4)
 cmpwi r11, 0
