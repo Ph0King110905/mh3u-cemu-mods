@@ -15,7 +15,7 @@ Custom graphic packs and tools for the USA Wii U version with update v32.
 - Hub Key Quest Markers prefixes 40 English Port Tanzia progression quest titles with **[KEY]**. [Installation instructions](HUB-KEYS.md).
 - Always Mark Large Monsters shows large monsters on the local map without equipment slots. A marker flashes when that monster is weak enough to capture.
 - Free Smithy Materials v2 waives material costs while retaining the original smithy discovery checks and zenny prices.
-- Weapon Rank Guide adds estimated Port Hunter Ranks to English weapon descriptions. A question mark indicates an unverified route.
+- Weapon Rank Guide v2 audits all 1,414 US weapons against material availability, gathering zones and prerequisite upgrades. [Download the standalone builder](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Weapon-Rank-Guide-USA-v32-v2-builder.zip) · [Install, label legend and audit](WeaponRankGuide/README.md).
 
 ## Radial Item Wheel
 
