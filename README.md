@@ -95,6 +95,8 @@ Orange and yellow are strong hits, white is normal and grey is weak. Small blue 
 
 Copy `graphicPacks/MH3U_LongSwordWorld` into Cemu's `graphicPacks` folder and enable **Long Sword - Special Sheathe, Iai and Helm Breaker**. Presets change the damage of the new moves (1.0x, 0.8x or 1.25x).
 
+Equip a Long Sword in town and hold **L3** (left stick click). Tap **D-pad Up** for World style, or **D-pad Down** for Classic MH3U style. The game plays a confirmation sound. World is the default each launch. The shortcut is independent of the Great Sword style toggle.
+
 Buttons below are for an Xbox pad mapped by position. While a Long Sword is drawn, RT (GamePad ZR) is the spirit button. RB (GamePad R) still works too.
 
 | Move | Input |

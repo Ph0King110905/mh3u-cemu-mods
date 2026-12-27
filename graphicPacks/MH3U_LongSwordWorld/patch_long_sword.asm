@@ -8,6 +8,117 @@ moduleMatches = 0x9D2F15E5
 ; Motions, sounds and effects are the ones Monster Hunter 3 Ultimate already has.
 ; Only the local hunter, on land, holding a Long Sword is affected.
 
+; Session-only Long Sword style. World is default.
+_lsStyle:
+.uint 1
+.uint 0
+; Separate pad hook immediately after the Great Sword mod's pad hook.
+; Preserve the live vtable pointer in r12.
+_lsStylePad:
+lis r9, _lsStyle@ha
+addi r9, r9, _lsStyle@l
+lwz r10, 0x2D0(r30)
+li r11, 0
+andis. r7, r10, 4
+beq _lsStylePadStore
+andi. r7, r10, 0x300
+cmpwi r7, 0
+beq _lsStylePadStore
+cmpwi r7, 0x300
+beq _lsStylePadStore
+lwz r11, 4(r9)
+cmpwi r11, 3
+beq _lsStylePadExit
+li r11, 1
+cmpwi r7, 0x200
+beq _lsStylePadStore
+li r11, 2
+_lsStylePadStore:
+stw r11, 4(r9)
+_lsStylePadExit:
+lwz r0, 0x4C(r12)
+b 0x02BCBD0C
+
+; Town update after the Great Sword town hook. Town equipment category 14
+; maps to combat weapon class 7 (the native category minus seven).
+_lsStyleTown:
+lis r9, _lsStyle@ha
+addi r9, r9, _lsStyle@l
+lwz r10, 4(r9)
+addi r11, r10, -1
+cmplwi r11, 1
+bgt _lsStyleTownExit
+li r11, 3
+stw r11, 4(r9)
+lis r12, 0x1031
+lwz r12, 0x5F50(r12)
+cmpwi r12, 0
+beq _lsStyleTownExit
+lbz r11, 0x3B(r12)
+cmpwi r11, 0
+beq _lsStyleTownExit
+lbz r11, 0x60(r12)
+cmpwi r11, 14
+bne _lsStyleTownExit
+stw r10, 0(r9)
+; Clear the prior owner, queued inputs, gauge regeneration and hit state.
+lis r11, _lsHunter@ha
+addi r11, r11, _lsHunter@l
+li r12, 0
+stw r12, 0(r11)
+stw r12, 4(r11)
+stw r12, 8(r11)
+stw r12, 12(r11)
+stw r12, 16(r11)
+stw r12, 20(r11)
+stw r12, 24(r11)
+stw r12, 28(r11)
+stw r12, 32(r11)
+stw r12, 36(r11)
+stw r12, 40(r11)
+stw r12, 44(r11)
+stw r12, 48(r11)
+stw r12, 52(r11)
+stw r12, 56(r11)
+stw r12, 60(r11)
+stw r12, 64(r11)
+stw r12, 68(r11)
+stw r12, 72(r11)
+stw r12, 76(r11)
+stw r12, 80(r11)
+stw r12, 84(r11)
+stw r12, 88(r11)
+stw r12, 92(r11)
+lis r11, _lsV@ha
+addi r11, r11, _lsV@l
+stw r12, 0(r11)
+stw r12, 4(r11)
+stw r12, 8(r11)
+stw r12, 12(r11)
+stw r12, 16(r11)
+stw r12, 20(r11)
+; Match the two confirmation sounds in the Great Sword selector.
+li r4, 5
+cmpwi r10, 1
+beq _lsStyleSound
+li r4, 2
+_lsStyleSound:
+mflr r0
+stwu r1, -0x40(r1)
+stw r0, 0x44(r1)
+addi r3, r1, 0x18
+bl 0x020BFC74
+lwz r0, 0x44(r1)
+mtlr r0
+addi r1, r1, 0x40
+_lsStyleTownExit:
+lis r3, 0x1031
+lwz r3, 0x4890(r3)
+b 0x0214D100
+
+0x02BCBD08 = b _lsStylePad
+0x0214D0FC = b _lsStyleTown
+
 _lsHunter:
 .uint 0
 _lsRootQ:
@@ -408,6 +519,10 @@ _lsF:
 ; Runs at the start of the game's own follow-up check, once per frame.
 ; Hold ZR or R, then X: Spirit Thrust. Hold ZR or R, then B: Special Sheathe.
 _lsInput:
+lis r11, _lsStyle@ha
+lwz r11, _lsStyle@l(r11)
+cmpwi r11, 1
+bne _lsInStock
 lwz r12, 0xE30(r3)
 lbz r11, 2(r12)
 cmpwi r11, 7
@@ -1052,6 +1167,10 @@ blr
 ; ---------------------------------------------------------------- actions
 ; Replaces the dispatcher's "unknown action" exit. r3 hunter, r11 action, r12 state.
 _lsAction:
+lis r9, _lsStyle@ha
+lwz r9, _lsStyle@l(r9)
+cmpwi r9, 1
+bne _lsUnknown
 cmplwi r11, 0x40
 blt _lsUnknown
 cmplwi r11, 0x44
@@ -1620,6 +1739,10 @@ b _lsDone
 ; Iai Spirit Slash, as in World: for its first 12 frames an attack passes and the cut is
 ; stronger. For 2 more frames an attack passes without a counter.
 _lsCounter:
+lis r12, _lsStyle@ha
+lwz r12, _lsStyle@l(r12)
+cmpwi r12, 1
+bne _lsCoStock
 lis r12, _lsHunter@ha
 lwz r12, _lsHunter@l(r12)
 cmplw r4, r12
@@ -1683,6 +1806,10 @@ b 0x021283EC
 
 ; The local hunter's attack has just landed. r26 attacker.
 _lsHit:
+lis r12, _lsStyle@ha
+lwz r12, _lsStyle@l(r12)
+cmpwi r12, 1
+bne _lsHitStock
 lis r12, _lsHunter@ha
 lwz r12, _lsHunter@l(r12)
 cmplw r26, r12
@@ -1734,6 +1861,10 @@ b 0x0212A5DC
 
 ; Once per frame for each hunter, beside the stock gauge decay. r31 hunter.
 _lsTick:
+lis r12, _lsStyle@ha
+lwz r12, _lsStyle@l(r12)
+cmpwi r12, 1
+bne _lsTkDone
 lis r12, _lsHunter@ha
 lwz r12, _lsHunter@l(r12)
 cmplw r31, r12
@@ -1915,6 +2046,10 @@ blr
 ; Where a weapon part hangs, just decided. r24 hunter, r25 place, r27 part, r31 kind.
 ; The sword is held at the hip from the moment its tip is in the scabbard.
 _lsHang:
+lis r12, _lsStyle@ha
+lwz r12, _lsStyle@l(r12)
+cmpwi r12, 1
+bne _lsHgStock
 lis r12, _lsHunter@ha
 lwz r12, _lsHunter@l(r12)
 cmplw r24, r12
@@ -1936,6 +2071,10 @@ b 0x02841538
 ; All parts of one weapon model are placed. r29 equipment, r30 part, r10 counter.
 ; Slides the scabbard, and the sword inside it, between the back and the hip.
 _lsPlace:
+lis r12, _lsStyle@ha
+lwz r12, _lsStyle@l(r12)
+cmpwi r12, 1
+bne _lsPlStock
 cmpwi r10, 0
 bne _lsPlStock
 lis r12, _lsHunter@ha
@@ -2022,6 +2161,10 @@ b 0x028417BC
 ; Controller bits to game buttons. r30 controller, r31 game buttons so far.
 ; Before the game's own ZL/ZR option, so ZR works with every setting of it.
 _lsConv:
+lis r7, _lsStyle@ha
+lwz r7, _lsStyle@l(r7)
+cmpwi r7, 1
+bne _lsConvDone
 lis r7, _lsZr@ha
 lwz r8, _lsZr@l(r7)
 cmpwi r8, 0
@@ -2042,6 +2185,10 @@ b 0x0202C9C0
 ; root joint and turns the others into the hip stance.
 ; r4 joint rotation, r5 joint position. Nothing in the model is written.
 _lsPose:
+lis r12, _lsStyle@ha
+lwz r12, _lsStyle@l(r12)
+cmpwi r12, 1
+bne _lsPoseStock
 lis r12, _lsRootQ@ha
 lwz r12, _lsRootQ@l(r12)
 cmplw r4, r12
