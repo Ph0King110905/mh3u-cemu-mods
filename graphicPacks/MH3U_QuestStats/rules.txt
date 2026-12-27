@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Quest Damage Summary
+path = Monster Hunter 3 Ultimate/Mods/Quest Damage Summary
+description = Tracks final recorded hit damage per hunter and monster. Run the QuestStats display alongside Cemu. Compatible with Damage Numbers.
+version = 7
