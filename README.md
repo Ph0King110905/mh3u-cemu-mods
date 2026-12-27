@@ -1,13 +1,13 @@
 # Monster Hunter 3 Ultimate mods for Cemu
 
-Thirteen custom graphic packs for the USA Wii U version with update v32.
+Custom graphic packs and tools for the USA Wii U version with update v32.
 
 - Radial Item Wheel gives you 32 shortcuts with live pouch counts and MH3U icons. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Radial-Item-Wheel-USA-v32.zip).
 - Great Sword - True Charged Slash r5 adds Iceborne motion values and a powered finisher after a weak-spot hit. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r5.zip).
 - Automatic Pouch Restock restores your saved pouch after each quest and remembers it across game restarts. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Automatic-Pouch-Restock-USA-v32.zip).
 - Quest Clear Shortcut lets you finish an active hunt or delivery quest with a controller shortcut. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Quest-Clear-Shortcut-USA-v32.zip).
 - Damage Numbers shows the damage of each hit where it lands on the monster. Prototype. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Damage-Numbers-USA-v32.zip).
-- Long Sword - Special Sheathe, Iai and Helm Breaker adds World-style moves to the Long Sword. [Controls](#long-sword)
+- Long Sword - Iceborne Counters adds smoother Special Sheathe, Iai Slash, Foresight and Spirit Jumping Slash. [Download the source builder](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Long-Sword-Iceborne-USA-v32-builder.zip) · [Build and controls](LongSwordIceborne/README.md).
 - Endless Whetstones and Tools keeps your whetstones when you sharpen and stops pickaxes, bug nets and harpoons from breaking.
 - Full Map From The Start shows the whole local map without picking up the Map.
 - TEST - Long Sword Always Max Red Spirit Gauge keeps the gauge full and red. For testing only.
@@ -92,6 +92,8 @@ The shortcut starts quest completion immediately. Use it solo or in a private gr
 Orange and yellow are strong hits, white is normal and grey is weak. Small blue numbers come from other hunters, bombs and other sources. The pack records hits without changing damage. Multiplayer and underwater use are untested.
 
 ## Long Sword
+
+The current Iceborne Counters release is available as a [source builder](LongSwordIceborne/README.md). The instructions below are for the legacy pack. Enable only one Long Sword pack.
 
 Copy `graphicPacks/MH3U_LongSwordWorld` into Cemu's `graphicPacks` folder and enable **Long Sword - Special Sheathe, Iai and Helm Breaker**. Presets change the damage of the new moves (1.0x, 0.8x or 1.25x).
 

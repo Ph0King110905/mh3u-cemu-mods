@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Long Sword - Iceborne Counters
+path = Monster Hunter 3 Ultimate/Mods/Long Sword - Iceborne Counters
+description = USA v32. Test build for solo land hunts. Disable Long Sword World before enabling. In town with Long Sword, hold L3 and tap Up for World (default) or Down for Classic. After attacks use RT+A for Special Sheathe, then Y/B for Iai Slash or RT for Iai Spirit Slash. RT+B after an attack performs Foresight. Evade a hit with at least 10 spirit, land the return cut, then tap RT for Roundslash. RT+Y is Spirit Thrust.
+version = 7
