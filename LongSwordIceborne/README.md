@@ -2,6 +2,10 @@
 
 For MH3U USA update v32 in Cemu. This is the source builder for the latest tested Long Sword style. Animation data is generated locally from your own extracted Monster Hunter World: Iceborne files.
 
+## Windows installer
+
+Download the [installer ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/LongSwordIceborne-Installer.zip), extract it, and run **Start Installer.cmd**. [Instructions](INSTALLER.md). The installer guides you through extracting your own animation file, then builds and installs the pack.
+
 ## Build and install
 
 1. Extract this folder. Install Python 3.10 or later and NumPy (`py -m pip install numpy`).
