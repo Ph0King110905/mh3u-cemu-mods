@@ -3,7 +3,7 @@
 Thirteen custom graphic packs for the USA Wii U version with update v32.
 
 - Radial Item Wheel gives you 32 shortcuts with live pouch counts and MH3U icons. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Radial-Item-Wheel-USA-v32.zip).
-- Great Sword - True Charged Slash r4 adds heavier hitstop to the World-style finisher. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r4.zip).
+- Great Sword - True Charged Slash r5 adds Iceborne motion values and a powered finisher after a weak-spot hit. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r5.zip).
 - Automatic Pouch Restock restores your saved pouch after each quest and remembers it across game restarts. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Automatic-Pouch-Restock-USA-v32.zip).
 - Quest Clear Shortcut lets you finish an active hunt or delivery quest with a controller shortcut. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Quest-Clear-Shortcut-USA-v32.zip).
 - Damage Numbers shows the damage of each hit where it lands on the monster. Prototype. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Damage-Numbers-USA-v32.zip).
@@ -42,14 +42,14 @@ The standalone ZIP includes the display executable. To build it yourself from th
 
 ## Great Sword - True Charged Slash
 
-[Download Great Sword r4 for USA v32](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r4.zip)
+[Download Great Sword r5 for USA v32](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r5.zip)
 
-In World style, the final blow of True Charged Slash now pauses for about 0.4 seconds on contact. The first hit, missed swings, damage multipliers and forward travel are unchanged. Classic style is unaffected.
+In World style, True Charged Slash uses Iceborne motion values. The first hit must deal damage on a cut hitzone of 45 or higher to power up the second hit. At full charge, the two hits are 22 + 211 MV, or 22 + 264 MV when powered. The finisher retains the heavier hitstop from r4.
 
-Revision 4 includes selectable World and Classic styles, smoother charge transitions, a wider shoulder tackle, and more forward travel on True Charged Slash. You can tackle out of both forward and side rolls.
+The pack includes selectable World and Classic styles, smoother charge transitions, a wider shoulder tackle, and more forward travel on True Charged Slash. You can tackle out of both forward and side rolls.
 
 1. Close Cemu. Copy `MH3U_TrueChargedSlash` from the ZIP's `graphicPacks` folder into your Cemu `graphicPacks` folder. Portable installations use `portable/graphicPacks`. Replace the two existing files if upgrading.
-2. Open Cemu > Options > Graphic packs > Monster Hunter 3 Ultimate > Mods and enable **Great Sword - True Charged Slash**. The final hit defaults to 1.60x. You can also choose 1.35x or 1.85x.
+2. Open Cemu > Options > Graphic packs > Monster Hunter 3 Ultimate > Mods and enable **Great Sword - True Charged Slash**.
 3. Use the Wii U GamePad profile. Equip a Great Sword in town. Hold **L3** and tap **D-pad Up** for World or **D-pad Down** for Classic. World is the default each launch.
 
 | World move | Input on land |
@@ -61,7 +61,7 @@ Revision 4 includes selectable World and Classic styles, smoother charge transit
 | Leaping Wide Slash | Tap wide again as the tackle lands. |
 | Strong Wide Slash | Tap wide during Strong recovery. |
 
-The pack includes the adapted motions. You can use it without installing World or Blender. Tested in solo land quests. Multiplayer synchronization and underwater play are unverified.
+The pack runs in Cemu without a separate World or Blender installation. The r5 damage logic passed offline checks and loaded in Cemu. Live hunt testing is pending for r5.
 
 ## Automatic Pouch Restock
 

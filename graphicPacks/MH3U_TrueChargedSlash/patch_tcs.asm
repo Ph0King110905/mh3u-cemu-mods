@@ -208,17 +208,23 @@ addi r4, r27, 0x50E8
 _tcsListReady:
 b 0x0288C688
 
-; Scale only the newly initialized per-hunter hit. The game supplies the
-; base power for each charge level and handles contact and sharpness.
+; Use the Iceborne motion value only for TCS. Native hitbox, sharpness,
+; charge effects and contact logic still apply.
 _tcsLight:
 mr r3, r30
 li r4, 0x20
 li r5, 0x1C
 bl _tcsPair
 bne _tcsLightDone
-lis r10, _tcsLightScale@ha
-lfs f0, _tcsLightScale@l(r10)
-bl _tcsScale
+lis r10, _tcsSetupStrike@ha
+addi r10, r10, _tcsSetupStrike@l
+addi r11, r12, 0x9D0
+stw r11, 0(r10)
+li r11, 0
+stw r11, 4(r10)
+lis r10, _tcsIceborneFirst@ha
+addi r10, r10, _tcsIceborneFirst@l
+bl _tcsWriteMV
 _tcsLightDone:
 lwz r7, 0xE30(r30)
 b 0x0288C6A0
@@ -257,23 +263,137 @@ li r4, 0x1C
 li r5, 0x21
 bl _tcsPair
 bne _tcsHeavyDone
-lis r10, _tcsHeavyScale@ha
-lfs f0, _tcsHeavyScale@l(r10)
-bl _tcsScale
+lis r10, _tcsSetupStrike@ha
+addi r10, r10, _tcsSetupStrike@l
+lwz r11, 0(r10)
+addi r9, r12, 0x9D0
+cmplw r11, r9
+bne _tcsUnpowered
+lwz r11, 4(r10)
+li r9, 0
+stw r9, 0(r10)
+stw r9, 4(r10)
+cmpwi r11, 1
+bne _tcsUnpowered
+lis r10, _tcsIcebornePowered@ha
+addi r10, r10, _tcsIcebornePowered@l
+b _tcsApplyLast
+_tcsUnpowered:
+lis r10, _tcsIceborneLast@ha
+addi r10, r10, _tcsIceborneLast@l
+_tcsApplyLast:
+bl _tcsWriteMV
 _tcsHeavyDone:
 lwz r10, 0xE30(r31)
 b 0x0288D1B4
 
-_tcsScale:
-lfs f12, 0xA14(r12)
-fmuls f12, f12, f0
+; Iceborne raw motion values, indexed by MH3U's charge state (0..3).
+; An uncharged release uses Iceborne level I as the minimum.
+_tcsIceborneFirst:
+.float 15.0
+.float 15.0
+.float 20.0
+.float 22.0
+_tcsIceborneLast:
+.float 120.0
+.float 120.0
+.float 175.0
+.float 211.0
+_tcsIcebornePowered:
+.float 144.0
+.float 144.0
+.float 210.0
+.float 264.0
+
+; The currently armed local setup hitbox and its confirmed weak-spot flag.
+_tcsSetupStrike:
+.uint 0
+.uint 0
+
+; r12 = hunter state, r10 = entry table. Keep the game's other damage fields.
+_tcsWriteMV:
+lbz r11, 0x584(r12)
+cmplwi r11, 3
+ble _tcsLoadMV
+li r11, 3
+_tcsLoadMV:
+slwi r11, r11, 2
+lfsx f12, r10, r11
 stfs f12, 0xA14(r12)
 blr
 
-_tcsLightScale:
-.float 0.15
-_tcsHeavyScale:
-.float $finisher
+; Both part-damage call sites in the monster's hit resolver.
+; r3 = monster, r5 = final damage, r27 = struck part, r31 = strike.
+; Forward the original arguments and LR to the monster's damage function.
+_tcsWeakSpot:
+cmpwi r5, 0
+ble _tcsCommitDamage
+lis r12, _tcsSetupStrike@ha
+addi r12, r12, _tcsSetupStrike@l
+lwz r11, 0(r12)
+cmplw r11, r31
+bne _tcsCommitDamage
+lbz r11, 0x36(r31)
+cmpwi r11, 1
+bne _tcsCommitDamage
+lbz r11, 6(r31)
+cmpwi r11, 0
+bne _tcsCommitDamage
+lwz r11, 0x10(r31)
+cmpwi r11, 0
+beq _tcsCommitDamage
+lwz r11, 0xE30(r11)
+addi r10, r11, 0x9D0
+cmplw r10, r31
+bne _tcsCommitDamage
+lbz r10, 2(r11)
+cmpwi r10, 0
+bne _tcsCommitDamage
+lbz r10, 0x3E(r11)
+cmpwi r10, 4
+bne _tcsCommitDamage
+lbz r10, 0x43(r11)
+cmpwi r10, 4
+bne _tcsCommitDamage
+lhz r10, 0x44(r11)
+cmpwi r10, 0x20
+bne _tcsCommitDamage
+lhz r10, 0x40(r11)
+cmpwi r10, 0x1C
+bne _tcsCommitDamage
+lis r10, _style@ha
+lwz r10, _style@l(r10)
+cmpwi r10, 1
+bne _tcsCommitDamage
+lis r10, 0x1020
+lwz r10, -0x2464(r10)
+cmpwi r10, 0
+beq _tcsCommitDamage
+lbz r9, 0x4B(r10)
+lbz r10, 0x3C(r11)
+cmplw r9, r10
+bne _tcsCommitDamage
+
+; Same lookup as 025B4F74, which the resolver uses for live hitzones.
+; Byte 0 is cut, byte 1 is impact. Use cut before sharpness or skill changes.
+lbz r9, 7(r27)
+slwi r9, r9, 2
+lwz r10, 0x1BE0(r3)
+add r10, r10, r9
+lwz r10, 0x9BC(r10)
+cmpwi r10, 0
+beq _tcsCommitDamage
+lbz r10, 0(r10)
+cmplwi r10, 45
+blt _tcsCommitDamage
+li r11, 1
+stw r11, 4(r12)
+_tcsCommitDamage:
+b 0x025C7CE4
+
+0x0212B1EC = bl _tcsWeakSpot
+0x0212B2D8 = bl _tcsWeakSpot
+
 
 0x0288D254 = b _tcsRecovery
 0x0288D030 = b _tcsRelease
