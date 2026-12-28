@@ -7,3 +7,5 @@ Use your own copy of Monster Hunter World: Iceborne. The required file is `hm/wp
 Choose the extracted animation file, select Python 3 with NumPy (the installer provides links and an installation button), and optionally select the Cemu folder. Click **Build / Install**. Close the selected Cemu instance before installing. For compatible settings.xml installations the installer enables **Long Sword - Iceborne Counters** and disables the legacy Long Sword World pack automatically; verify the selection in Cemu.
 
 The installer includes the source builder and creates the Cemu graphic pack locally. It can also build without installing so you can copy the pack yourself. 
+
+To update an existing installation, download the latest installer and build again using your previously extracted animation file. This update enables Spirit Thrust from a drawn, idle stance and reduces unintended buffered attacks, including repeated Foresight Slash.

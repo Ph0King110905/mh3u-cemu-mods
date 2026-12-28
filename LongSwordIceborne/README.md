@@ -25,9 +25,11 @@ With a Long Sword equipped in town, hold L3 and tap D-pad Up to select Iceborne 
 
 - RT + A after an attack, then Y or B for Iai Slash, or RT for Iai Spirit Slash.
 - RT + B after an attack for Foresight Slash. With at least 10 spirit, evade a hit, land the return slash, and tap RT for Spirit Roundslash.
-- RT + Y after an attack for Spirit Thrust, leading to Helm Breaker.
+- RT + Y with the sword drawn, including from idle, for Spirit Thrust. A hit with white, yellow or red spirit color leads to Helm Breaker.
 - Y + B for Fade Slash, then RT for Spirit Jumping Slash, RT for Spirit Blade III, and RT for Spirit Roundslash if you have enough gauge. Early input buffers until the retreat has progressed. Later presses can follow up immediately.
 - Iai Spirit Slash no longer inherits an unintended Spirit Roundslash on repeated trigger presses.
+
+General special-move inputs have a shorter recovery buffer of 18 frames. Repeated Foresight or Spirit Thrust inputs during their own animations cannot queue a second copy. The dedicated Fade Slash and Spirit Jumping Slash follow-ups retain their combo timing.
 
 Spirit Jumping Slash uses 18 MV with low spirit and 28 MV with at least 20 spirit. The animation and its movement are derived from your extracted file. Tested in solo land hunts and through offline input, damage and pose checks. Multiplayer behavior has not been verified.
 

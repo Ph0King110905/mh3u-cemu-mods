@@ -132,14 +132,11 @@ lwz r9, _lsLevel@l(r9)
 cmpwi r9, 0
 beq _lsIdle
 mr r3, r31''')
-s+=x+''' ; A queued follow-up belongs after the automatic leap. Refresh it
-; once here to cover the slowed airborne frames even on a very early chord.
+s+=x+''' ; The automatic leap is a new attack. Discard old input requests.
 lis r9, _lsBuf@ha
 addi r9, r9, _lsBuf@l
-lwz r8, 0(r9)
-cmpwi r8, 0
-beq _lsDone
-li r8, 128
+li r8, 0
+stw r8, 0(r9)
 stw r8, 4(r9)
 b _lsDone
 '''

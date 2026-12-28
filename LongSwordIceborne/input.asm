@@ -31,6 +31,10 @@ _lsChord:
 .uint 0
 .uint 0
 .uint 0
+.uint 0 ; Y grace
+.uint 0 ; Y started from neutral
+.uint 0 ; last attack
+.uint 0 ; queued source action
 
 ; The buffer belongs to the current local Long Sword. Only a fresh button
 ; edge creates a request. A buffered chord owns the native follow-up check,
@@ -75,6 +79,9 @@ lis r7, _lsChord@ha
 addi r7, r7, _lsChord@l
 stw r8, 0(r7)
 stw r8, 4(r7)
+stw r8, 16(r7)
+stw r8, 20(r7)
+stw r8, 24(r7)
 _lsInOwner:
 lbz r11, 0x3E(r30)
 cmpwi r11, 4
@@ -123,6 +130,9 @@ bgt _lsInBreak
 _lsInMark:
 li r7, 14
 stw r7, 8(r10)
+lis r7, _lsChord@ha
+addi r7, r7, _lsChord@l
+stw r11, 24(r7)
 b _lsReadChord
 _lsInTail:
 ; Only permit the natural Roundslash / Iai Spirit tail. Do not restart a
@@ -156,6 +166,12 @@ ble _lsChordRead
 addi r6, r6, -1
 stw r6, 4(r12)
 _lsChordRead:
+lwz r6, 16(r12)
+cmpwi r6, 0
+ble _lsChordButtons
+addi r6, r6, -1
+stw r6, 16(r12)
+_lsChordButtons:
 or r7, r9, r8
 andi. r5, r7, 0x80
 beq _lsOtherInput
@@ -182,6 +198,28 @@ andi. r6, r8, 0x100
 bne _lsRemember
 andi. r6, r8, 0x80
 beq _lsTryBuffer
+andi. r6, r7, 0x100
+beq _lsNoYGrace
+lwz r6, 16(r12)
+cmpwi r6, 0
+ble _lsNoYGrace
+lwz r6, 20(r12)
+cmpwi r6, 1
+bne _lsRemember
+; Y won the race from neutral. Supersede only its opening frames.
+cmpwi r11, -1
+beq _lsRemember
+cmplwi r11, 6
+bgt _lsRemember
+lfs f0, 0x2A0(r31)
+fctiwz f0, f0
+stfd f0, 8(r1)
+lwz r6, 12(r1)
+cmpwi r6, 4
+bgt _lsRemember
+mr r29, r5
+b _lsInStart
+_lsNoYGrace:
 ; If RT wins the race, record the action and meter before the stock combo.
 ; Never delay a standalone Spirit input.
 ; Native actions 09-0F are centered Fade Slash from different preceding
@@ -203,7 +241,8 @@ b _lsRemember
 _lsNormalSpirit:
 li r6, 4
 stw r6, 4(r12)
-stw r11, 8(r12)
+lhz r6, 0x40(r30)
+stw r6, 8(r12)
 lha r6, 0x66E(r30)
 stw r6, 12(r12)
 ; Fresh RT alone during the second half of Foresight can be buffered.
@@ -224,6 +263,24 @@ stw r6, 4(r10)
 b _lsPop
 _lsOtherInput:
 andi. r6, r8, 0x160
+cmpwi r6, 0x100
+bne _lsOtherB
+li r6, 4
+stw r6, 16(r12)
+li r6, 0
+cmpwi r11, -1
+bne _lsRecordY
+li r6, 1
+_lsRecordY:
+stw r6, 20(r12)
+b _lsForget
+_lsOtherB:
+andi. r6, r9, 0x100
+bne _lsOtherBCheck
+li r6, 0
+stw r6, 16(r12)
+_lsOtherBCheck:
+andi. r6, r8, 0x160
 cmpwi r6, 0x20
 bne _lsOtherClear
 li r6, 4
@@ -241,8 +298,20 @@ andi. r6, r8, 0x160
 bne _lsForget
 b _lsTryBuffer
 _lsRemember:
+cmpwi r5, 0x45
+bne _lsCheckRepeatThrust
+lwz r6, 24(r12)
+cmpwi r6, 0x45
+beq _lsPop
+_lsCheckRepeatThrust:
 cmpwi r5, 0x43
-beq _lsQueue
+bne _lsRequireRecent
+cmpwi r11, 0x43
+beq _lsPop
+cmpwi r11, 0x44
+beq _lsPop
+b _lsQueue
+_lsRequireRecent:
 lwz r6, 8(r10)
 cmpwi r6, 0
 ble _lsForget
@@ -256,6 +325,7 @@ lwz r6, 4(r12)
 li r7, 0
 stw r7, 0(r12)
 stw r7, 4(r12)
+stw r7, 16(r12)
 cmpwi r6, 0
 ble _lsQueueNormal
 lwz r6, 8(r12)
@@ -285,7 +355,15 @@ _lsChordStart:
 mr r29, r5
 b _lsInStart
 _lsQueueNormal:
+stw r11, 28(r12)
+li r6, 18
+cmpwi r5, 0x46
+beq _lsComboBuffer
+cmpwi r5, 0x1C
+bne _lsQueueTimer
+_lsComboBuffer:
 li r6, 128
+_lsQueueTimer:
 stw r6, 4(r10)
 li r6, 0
 lis r7, _lsRound@ha
@@ -305,12 +383,23 @@ bgt _lsForget
 b _lsLiveBuffer
 _lsCheckJumpFollow:
 cmpwi r29, 0x1C
-bne _lsLiveBuffer
+bne _lsCheckQueuedSource
 cmpwi r11, 0x46
 bne _lsForget
 lha r6, 0x66E(r30)
 cmpwi r6, 20
 blt _lsForget
+b _lsLiveBuffer
+_lsCheckQueuedSource:
+lwz r6, 28(r12)
+cmpw r6, r11
+beq _lsLiveBuffer
+; An ordinary attack may finish into neutral before the final poll.
+cmpwi r11, -1
+bne _lsForget
+lwz r7, 24(r12)
+cmpw r6, r7
+bne _lsForget
 _lsLiveBuffer:
 lwz r6, 4(r10)
 addi r6, r6, -1
@@ -383,6 +472,12 @@ cmpw r5, r6
 blt _lsPop
 _lsInStart:
 li r11, 0
+lis r9, _lsChord@ha
+addi r9, r9, _lsChord@l
+stw r11, 0(r9)
+stw r11, 4(r9)
+stw r11, 16(r9)
+stw r29, 24(r9)
 stw r11, 0(r10)
 stw r11, 4(r10)
 stw r11, 12(r10)
@@ -424,6 +519,8 @@ lis r7, _lsChord@ha
 addi r7, r7, _lsChord@l
 stw r6, 0(r7)
 stw r6, 4(r7)
+stw r6, 16(r7)
+stw r6, 24(r7)
 _lsForget:
 li r6, 0
 stw r6, 0(r10)
