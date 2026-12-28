@@ -19,7 +19,7 @@ and offers to create a "Play MH3U" desktop shortcut. After that, the shortcut
 starts the game and the numbers together. The overlay closes with Cemu.
 If Cemu is already open, DamageNumbers.exe only adds the numbers.
 To choose different files, delete DamageNumbers.txt and run it again.
-Use windowed or borderless mode.
+The display owns the selected Cemu viewport so it can remain visible in fullscreen as well as windowed or borderless mode.
 
 COLOURS
 Orange  strongest hits        White  normal hits

@@ -71,6 +71,7 @@ class Overlay : Form {
     [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr w, ref Point p);
     [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr w, int mode);
     [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr w, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll", EntryPoint="SetWindowLongPtrW", SetLastError=true)] static extern IntPtr SetOwnerWindow(IntPtr w, int index, IntPtr owner);
     [DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr w);
     [DllImport("user32.dll")] static extern int ReleaseDC(IntPtr w, IntPtr d);
     [DllImport("gdi32.dll")] static extern IntPtr CreateCompatibleDC(IntPtr d);
@@ -91,6 +92,7 @@ class Overlay : Form {
     readonly Random random = new Random();
     uint seen;
     bool synced, shown;
+    IntPtr ownerWindow;
     DateTime lastSeen = DateTime.UtcNow;
 
     static uint U(byte[] a, int o) { return (uint)(a[o] << 24 | a[o + 1] << 16 | a[o + 2] << 8 | a[o + 3]); }
@@ -196,6 +198,8 @@ class Overlay : Form {
         Camera cam = ReadCamera();
         Rect rc;
         if (w == IntPtr.Zero || cam == null || front != game.Id || !GetClientRect(w, out rc) || rc.R < 320 || rc.B < 180) { HideOverlay(); return; }
+        // Own the real Cemu viewport so fullscreen composition retains the overlay.
+        if (ownerWindow != w) { SetOwnerWindow(Handle, -8, w); ownerWindow = w; shown = false; }
         // The picture is a centred 16:9 area. Ignore any black bars.
         int vw = Math.Min(rc.R, rc.B * 16 / 9), vh = Math.Min(rc.B, rc.R * 9 / 16);
         var origin = new Point((rc.R - vw) / 2, (rc.B - vh) / 2);
@@ -219,8 +223,8 @@ class Overlay : Form {
         IntPtr bmp = img.GetHbitmap(Color.FromArgb(0)), old = SelectObject(dc, bmp);
         try {
             var zero = new Point(); Size size = img.Size; int blend = 0x01FF0000;
-            UpdateLayeredWindow(Handle, screen, ref at, ref size, dc, ref zero, 0, ref blend, 2);
-            if (!shown) { SetWindowPos(Handle, new IntPtr(-1), at.X, at.Y, size.Width, size.Height, 0x50); shown = true; }
+            bool rendered = UpdateLayeredWindow(Handle, screen, ref at, ref size, dc, ref zero, 0, ref blend, 2);
+            if (rendered && !shown) shown = SetWindowPos(Handle, new IntPtr(-1), at.X, at.Y, size.Width, size.Height, 0x50);
         } finally { SelectObject(dc, old); DeleteObject(bmp); DeleteDC(dc); ReleaseDC(IntPtr.Zero, screen); }
     }
 
@@ -228,7 +232,7 @@ class Overlay : Form {
         game = p; mem = memory; block = at;
         handle = OpenProcess(0x10, false, p.Id); // read only
         if (handle == IntPtr.Zero) throw new IOException("Cannot read Cemu's memory.");
-        FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.Manual; ShowInTaskbar = false;
+        FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.Manual; TopMost = true; ShowInTaskbar = false;
         timer.Interval = 15; timer.Tick += Tick; timer.Start();
     }
     protected override void SetVisibleCore(bool value) {
@@ -242,9 +246,9 @@ class Overlay : Form {
 
     static bool Marked(byte[] a) { return U(a, 0) == 0x444D474E && U(a, 4) == 0x4D483355 && U(a, 8) == 1; }
 
-    static Overlay Attach(string folder) {
+    static Overlay Attach(string folder, int expectedPid) {
         foreach (Process p in Process.GetProcesses()) {
-            if (!p.ProcessName.StartsWith("Cemu", StringComparison.OrdinalIgnoreCase)) continue;
+            if (p.Id != expectedPid || !p.ProcessName.StartsWith("Cemu", StringComparison.OrdinalIgnoreCase)) continue;
             var folders = new List<string>();
             if (folder != null) folders.Add(folder);
             else {
@@ -330,8 +334,11 @@ class Overlay : Form {
                 args = new[] { "--launch", saved[0], saved[1] };
             }
             bool launch = args.Length >= 3 && args[0] == "--launch";
-            string folder = launch ? (args.Length > 3 ? args[3] : null) : (args.Length > 0 ? args[0] : null);
-            Process cemu = FindCemu(launch ? Path.GetFullPath(args[1]) : null);
+            bool attachOnly = args.Length == 3 && args[0] == "--attach";
+            string folder = attachOnly ? args[2] : launch ? (args.Length > 3 ? args[3] : null) : (args.Length > 0 ? args[0] : null);
+            string expectedExe = (launch || attachOnly) ? Path.GetFullPath(args[1]) : null;
+            Process cemu = FindCemu(expectedExe);
+            if (attachOnly && cemu == null) return;
             if (launch && cemu == null) {
                 var start = new ProcessStartInfo(Path.GetFullPath(args[1]), args[2] == "" ? "" : "-g \"" + args[2] + "\"");
                 start.UseShellExecute = false;
@@ -341,14 +348,14 @@ class Overlay : Form {
             bool first;
             using (var single = new Mutex(true, "Local\\MH3U_DamageNumbers", out first)) {
                 if (!first) return;
-                for (int i = 0; i < 180 && cemu == null; i++) { Thread.Sleep(1000); cemu = FindCemu(null); }
+                for (int i = 0; i < 180 && cemu == null; i++) { Thread.Sleep(1000); cemu = FindCemu(expectedExe); }
                 if (cemu == null) throw new IOException("Cemu is not running.");
                 while (!cemu.HasExited) {
                     // One thread per connection: a WinForms message loop cannot be
                     // started again on a thread after ExitThread has ended it.
                     Exception failure = null;
                     var session = new Thread(delegate() {
-                        try { using (Overlay overlay = Attach(folder)) if (overlay != null) Application.Run(overlay); }
+                        try { using (Overlay overlay = Attach(folder, cemu.Id)) if (overlay != null) Application.Run(overlay); }
                         catch (Exception e) { failure = e; }
                     });
                     session.SetApartmentState(ApartmentState.STA);
