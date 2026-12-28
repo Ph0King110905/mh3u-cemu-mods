@@ -1,6 +1,6 @@
 [Definition]
 titleIds = 0005000010118300
-name = Hub Key Quest Markers
-path = Monster Hunter 3 Ultimate/Mods/Hub Key Quest Markers
-description = Adds a key marker before the English titles of progression quests at the Port Tanzia quest counter. USA v32.
+name = Village, Hub & Canteen Guide
+path = Monster Hunter 3 Ultimate/Mods/Village, Hub & Canteen Guide
+description = English quest markers for Village progression, Port key quests and canteen unlocks with food-type labels and quest notes. Replaces Hub Key Quest Markers. USA v32.
 version = 7
