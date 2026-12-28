@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Free Village Requests
+path = Monster Hunter 3 Ultimate/Mods/Free Village Requests
+description = Moga Village Requests cost zero resource points and require no delivery items. Normal request availability and completion rewards apply. USA v32.
+version = 7
