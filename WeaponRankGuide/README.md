@@ -12,6 +12,10 @@ py build_rank_guide.py "C:\path\to\mlc01\usr\title\0005000e\10118300\content\nat
 
 Close Cemu, copy the generated `graphicPacks/MH3U_WeaponRankGuide` folder into your Cemu `graphicPacks` folder (or `portable/graphicPacks`), and enable **Weapon Rank Guide** under the MH3U Mods category.
 
+## Village request markers
+
+Talk to Junior in Moga Village and open Village Requests. The same graphic pack marks `[FISH] Reel Deal`, `[DAIRY] Milk Run`, `[GRAIN] Yeast Rising`, and `[DRINK] Dragonship Duty`, with an explanation in each request description. Dragonship Duty unlocks the Port HR5 drink-upgrade quest Desert Rumble! The [Canteen guide](../HUB-KEYS.md) has the delivery requirements and additional quests.
+
 ## Reading the estimates
 
 | Label | Meaning |

@@ -50,7 +50,7 @@ Village canteen starts after No Love for Ludroth. Port canteen is available from
 | Drink | Cold Day in Hell | Port HR7 |
 | Drink | Submarine Struggle | Port HR8 |
 
-Complete these separate Moga requests through Junior as Village progression unlocks them. Resources and items are required in addition to any quest prerequisites.
+Complete these separate Moga requests through Junior as Village progression unlocks them. Install the [updated Weapon Rank Guide builder](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Weapon-Rank-Guide-USA-v32-v2-builder.zip) to see food-type markers in the Village Requests menu. The request markers share the smithy description resource. Resources and items are required in addition to any quest prerequisites.
 
 | Request | Unlock / effect | Delivery |
 | --- | --- | --- |

@@ -15,7 +15,7 @@ Custom graphic packs and tools for the USA Wii U version with update v32.
 - Village, Hub & Canteen Guide marks Village and Port progression quests and ingredient unlocks, including the choice quests and Village urgent quests. [Download the builder](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Village-Hub-Canteen-USA-v32-builder.zip) · [Install and canteen checklist](HUB-KEYS.md).
 - Always Mark Large Monsters shows large monsters on the local map without equipment slots. A marker flashes when that monster is weak enough to capture.
 - Free Smithy Materials v2 waives material costs while retaining the original smithy discovery checks and zenny prices.
-- Weapon Rank Guide v2 audits all 1,414 US weapons against material availability, gathering zones and prerequisite upgrades. [Download the standalone builder](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Weapon-Rank-Guide-USA-v32-v2-builder.zip) · [Install, label legend and audit](WeaponRankGuide/README.md).
+- Weapon Rank Guide v2 audits all 1,414 US weapons against material availability, gathering zones and prerequisite upgrades, and marks the Village canteen requests. [Download the standalone builder](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Weapon-Rank-Guide-USA-v32-v2-builder.zip) · [Install, label legend and audit](WeaponRankGuide/README.md).
 
 ## Radial Item Wheel
 
