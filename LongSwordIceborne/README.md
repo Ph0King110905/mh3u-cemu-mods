@@ -1,3 +1,7 @@
+# Ready-to-install download
+
+[Download the ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Long-Sword-Iceborne-Ready-to-Install.zip). Extract its MH3U_LongSwordIceborne folder into Cemu graphicPacks while Cemu is closed. Enable Long Sword - Iceborne Counters and disable the legacy Long Sword pack. No World extraction or Python needed.
+
 # Long Sword - Iceborne Counters
 
 For MH3U USA update v32 in Cemu. This is the source builder for the latest tested Long Sword style. Animation data is generated locally from your own extracted Monster Hunter World: Iceborne files.
