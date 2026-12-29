@@ -1,0 +1,6 @@
+[Definition]
+titleIds = 0005000010118300
+name = Dual Blades - Whirling Dervish
+path = Monster Hunter 3 Ultimate/Mods/Dual Blades - Whirling Dervish
+description = In Demon Mode with Dual Blades drawn on land, tap Kick to spin forward. Dash during the spin to break off or press Y at the paired finish to continue attacking.
+version = 7
