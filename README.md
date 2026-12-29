@@ -131,3 +131,5 @@ py build_rank_guide.py "C:\path\to\mlc01\usr\title\0005000e\10118300\content\nat
 Great Sword - True Charged Slash, Automatic Pouch Restock, Quest Clear Shortcut, Always Mark Large Monsters, Free Smithy Materials, Long Sword, Endless Whetstones and Tools, and Full Map From The Start work directly from the repository. For the multiplayer bundle, Event Quest Fix, and FPS pack, use [MH3U Revival](https://github.com/Matt-Wood-23/mh3u-revival). Rank estimates use [MH3U Database](https://github.com/dbooga/MonsterHunter3UDatabase) and the [Port quest listings](https://www.monsterhunterwiki.org/wiki/MH3U/Quests/Port_Quests).
 
 [Download Long Sword Iceborne — ready-to-install ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Long-Sword-Iceborne-Ready-to-Install.zip)
+
+[True Weapon Stats — download ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-True-Weapon-Stats-USA-v32.zip) removes displayed attack and elemental inflation. USA v32.
