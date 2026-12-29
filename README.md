@@ -2,7 +2,7 @@
 
 Custom graphic packs and tools for the USA Wii U version with update v32.
 
-- [Dual Blades - Whirling Dervish](WhirlingDervish/) adds a traveling Demon Mode spin on Kick with a dash cancel and Y follow-up. [Download the builder ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Whirling-Dervish-USA-v32-Builder.zip). Requires your own readable MH4U USA .3ds dump, Python 3 and NumPy.
+- [Dual Blades - Whirling Dervish](WhirlingDervish/) adds a traveling Demon Mode spin on Kick with a dash cancel and Y follow-up. [Download the ready-to-install ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Whirling-Dervish-v2-Ready-to-Install.zip). No Python or MH4U dump needed.
 - Radial Item Wheel gives you 32 shortcuts with live pouch counts and MH3U icons. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Radial-Item-Wheel-USA-v32.zip).
 - Great Sword - True Charged Slash r5 adds Iceborne motion values and a powered finisher after a weak-spot hit. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Great-Sword-World-Tackle-and-TCS-USA-v32-r5.zip).
 - Automatic Pouch Restock restores your saved pouch after each quest and remembers it across game restarts. [Download the standalone ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Automatic-Pouch-Restock-USA-v32.zip).
