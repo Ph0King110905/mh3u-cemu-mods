@@ -1,6 +1,6 @@
 # Dual Blades - Whirling Dervish
 
-For MH3U USA v32 on Cemu. Tested in solo land quests. Multiplayer sync is untested.
+For MH3U USA v32 on Cemu. Tested in solo land quests. Multiplayer sync is untested. The finishing pose has a shoulder correction, although some crossing may still be visible.
 
 ## Ready-to-install ZIP
 

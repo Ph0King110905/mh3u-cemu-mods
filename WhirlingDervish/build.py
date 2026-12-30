@@ -139,7 +139,61 @@ for side,j in [(-1,6),(1,10)]:
  angle=side*.52*ease(69,84,frames)*ease(117,90,frames)
  rot=np.column_stack([np.zeros((len(t),2)),np.sin(angle),np.cos(angle)])
  pose[:,j]=mul(mul(mul(parent*np.array([-1,-1,-1,1]),rot),parent),pose[:,j])
-motion('Spin',pose,9,26)
+# Smooth the rotation tracks in time while preserving the original motion path.
+# Align quaternion signs continuously before averaging nearby frames.
+rotations=pose[:,1:].copy()
+for i in range(1,len(rotations)):
+ rotations[i]*=np.where((rotations[i-1]*rotations[i]).sum(-1,keepdims=True)<0,-1,1)
+padded=np.pad(rotations,((3,3),(0,0),(0,0)),mode='edge')
+weights=np.array([1,3,6,8,6,3,1],dtype=float)
+weights/=weights.sum()
+pose[:,1:]=norm(sum(w*padded[i:i+len(rotations)] for i,w in enumerate(weights)))
+# Check both arm chains in chest coordinates. The MH3U shoulder, elbow
+# and wrist offsets differ from the source motion. Open a shoulder only
+# when its wrist approaches or crosses the torso centerline.
+def rotate_vector(q,v):
+ return v+2*np.cross(q[:3],np.cross(q[:3],v)+q[3]*v)
+
+def arm_points(frame,j,side):
+ clavicle=frame[j-1]
+ shoulder=np.array([4*side,19.6,-2])+rotate_vector(clavicle,np.array([14.5*side,2,0]))
+ upper=mul(clavicle[None],frame[j][None])[0]
+ fore=mul(upper[None],frame[j+1][None])[0]
+ elbow=shoulder+rotate_vector(upper,np.array([27.5*side,0,0]))
+ wrist=elbow+rotate_vector(fore,np.array([26*side,0,0]))
+ return shoulder,elbow,wrist
+
+def open_arms(pose):
+ for j,side in [(6,1),(10,-1)]:
+  for frame in pose:
+   shoulder,elbow,wrist=arm_points(frame,j,side)
+   lateral=np.array([side,0.,0.])
+   direction=wrist-shoulder
+   length=np.linalg.norm(direction)
+   if length<1e-6:continue
+   direction/=length
+   current=np.clip(np.dot(direction,lateral),-1,1)
+   target=np.clip((26-side*shoulder[0])/length,-1,1)
+   if current>=target:continue
+   axis=np.cross(direction,lateral)
+   norm_axis=np.linalg.norm(axis)
+   if norm_axis<1e-6:continue
+   axis/=norm_axis
+   angle=np.arccos(current)-np.arccos(target)
+   # Keep the correction in chest space and transform it back to the
+   # clavicle-local space before composing it with the shoulder.
+   correction=np.r_[axis*np.sin(angle/2),np.cos(angle/2)]
+   clavicle=frame[j-1]
+   inv=clavicle*np.array([-1,-1,-1,1])
+   frame[j]=mul(mul(mul(inv[None],correction[None]),clavicle[None]),frame[j][None])[0]
+   frame[j]/=np.linalg.norm(frame[j])
+ return pose
+
+pose=open_arms(pose)
+for j,side in [(6,1),(10,-1)]:
+ values=np.array([side*arm_points(f,j,side)[2][0] for f in pose])
+ print('Wrist lateral clearance',j,round(values.min(),2),'units')
+motion('Spin',pose,16,34)
 z=np.maximum.accumulate(np.interp(t,np.arange(len(data['121_-1_4'])),data['121_-1_4'][:,2]))
 z-=z[0]
 assert 400<z[-1]<430 and z[0]==0
