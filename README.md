@@ -20,6 +20,8 @@ Custom graphic packs and tools for the USA Wii U version with update v32.
 - Monster Weakness Icons adds native elemental weakness badges to monster portraits and supports the existing smithy and quest guides. [Download the combined builder](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Monster-Weakness-USA-v32-builder.zip) · [Installation](MonsterWeakness/README.md).
 - Weapon Rank Guide v2 audits all 1,414 US weapons against material availability, gathering zones and prerequisite upgrades, and marks the Village canteen requests. [Download the standalone builder](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Weapon-Rank-Guide-USA-v32-v2-builder.zip) · [Install, label legend and audit](WeaponRankGuide/README.md).
 
+- Monster Status Weakness Icons shows poison, paralysis, sleep, blast, exhaust and stun effectiveness with native icons and red immunity slashes. [Download the combined builder](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Monster-Status-Weakness-USA-v32-builder.zip) · [Install instructions](STATUS-WEAKNESS.md).
+
 ## Radial Item Wheel
 
 [Download the wheel ZIP for Windows x64](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-Radial-Item-Wheel-USA-v32.zip) · [Controls and starter pages](ItemWheel/README.txt) · [Display source](ItemWheel/ItemWheel.cs)
@@ -130,6 +132,6 @@ py build_rank_guide.py "C:\path\to\mlc01\usr\title\0005000e\10118300\content\nat
 
 Great Sword - True Charged Slash, Automatic Pouch Restock, Quest Clear Shortcut, Always Mark Large Monsters, Free Smithy Materials, Long Sword, Endless Whetstones and Tools, and Full Map From The Start work directly from the repository. For the multiplayer bundle, Event Quest Fix, and FPS pack, use [MH3U Revival](https://github.com/Matt-Wood-23/mh3u-revival). Rank estimates use [MH3U Database](https://github.com/dbooga/MonsterHunter3UDatabase) and the [Port quest listings](https://www.monsterhunterwiki.org/wiki/MH3U/Quests/Port_Quests).
 
-[Download Long Sword Iceborne � ready-to-install ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Long-Sword-Iceborne-Ready-to-Install.zip)
+[Download Long Sword Iceborne � ready-to-install ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/Long-Sword-Iceborne-Ready-to-Install.zip)
 
-[True Weapon Stats � download ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-True-Weapon-Stats-USA-v32.zip) removes displayed attack and elemental inflation. USA v32.
+[True Weapon Stats � download ZIP](https://github.com/Ph0King110905/mh3u-cemu-mods/raw/refs/heads/main/downloads/MH3U-True-Weapon-Stats-USA-v32.zip) removes displayed attack and elemental inflation. USA v32.

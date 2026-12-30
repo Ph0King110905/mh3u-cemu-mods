@@ -1,0 +1,461 @@
+{
+  "Great Jaggi": {
+    "poison": "\u25ce",
+    "paralysis": "\u25ce",
+    "sleep": "\u25ce",
+    "exhaust": "\u25ce",
+    "blast": "\u25ce",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/1"
+  },
+  "Great Baggi": {
+    "poison": "\u25ce",
+    "paralysis": "\u25ce",
+    "sleep": "\u25b3",
+    "exhaust": "\u25ce",
+    "blast": "\u25ce",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/2"
+  },
+  "Great Wroggi": {
+    "poison": "\u25b3",
+    "paralysis": "\u25ce",
+    "sleep": "\u25ce",
+    "exhaust": "\u25ce",
+    "blast": "\u25ce",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/3"
+  },
+  "Qurupeco": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25ce",
+    "blast": "\u25b3",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/4"
+  },
+  "Crimson Qurupeco": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25ce",
+    "blast": "\u25b3",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/5"
+  },
+  "Arzuros": {
+    "poison": "\u25ce",
+    "paralysis": "\u25ce",
+    "sleep": "\u25ce",
+    "exhaust": "\u25ce",
+    "blast": "\u25ce",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/6"
+  },
+  "Lagombi": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25b3",
+    "exhaust": "\u25b3",
+    "blast": "\u25ce",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/7"
+  },
+  "Volvidon": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25ce",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/8"
+  },
+  "Rathian": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25ce",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/9"
+  },
+  "Pink Rathian": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/10"
+  },
+  "Gold Rathian": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/11"
+  },
+  "Rathalos": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25ce",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/12"
+  },
+  "Azure Rathalos": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25cb",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/13"
+  },
+  "Silver Rathalos": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25cb",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/14"
+  },
+  "Gigginox": {
+    "poison": "\u25b3",
+    "paralysis": "\u25cb",
+    "sleep": "\u25b3",
+    "exhaust": "\u25cb",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/15"
+  },
+  "Baleful Gigginox": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25cb",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/16"
+  },
+  "Barioth": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25ce",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/17"
+  },
+  "Sand Barioth": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25ce",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/18"
+  },
+  "Nargacuga": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25ce",
+    "blast": "\u25cb",
+    "stun": "\u25b3",
+    "source": "https://mhkita.com/mh3u/monster/19"
+  },
+  "Green Nargacuga": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25ce",
+    "blast": "\u25cb",
+    "stun": "\u25b3",
+    "source": "https://mhkita.com/mh3u/monster/20"
+  },
+  "Lucent Nargacuga": {
+    "poison": "\u25b3",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25ce",
+    "blast": "\u25ce",
+    "stun": "\u25b3",
+    "source": "https://mhkita.com/mh3u/monster/21"
+  },
+  "Diablos": {
+    "poison": "\u25ce",
+    "paralysis": "\u25cb",
+    "sleep": "\u25ce",
+    "exhaust": "\u25b3",
+    "blast": "\u25cb",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/22"
+  },
+  "Black Diablos": {
+    "poison": "\u25ce",
+    "paralysis": "\u25cb",
+    "sleep": "\u25ce",
+    "exhaust": "\u25b3",
+    "blast": "\u25cb",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/23"
+  },
+  "Royal Ludroth": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25b3",
+    "blast": "\u25b3",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/24"
+  },
+  "Purple Ludroth": {
+    "poison": "\u25b3",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25b3",
+    "blast": "\u25b3",
+    "stun": "\u25b3",
+    "source": "https://mhkita.com/mh3u/monster/25"
+  },
+  "Gobul": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25b3",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/26"
+  },
+  "Nibelsnarf": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25b3",
+    "blast": "\u25ce",
+    "stun": "\u25b3",
+    "source": "https://mhkita.com/mh3u/monster/27"
+  },
+  "Lagiacrus": {
+    "poison": "\u25b3",
+    "paralysis": "\u25cb",
+    "sleep": "\u25b3",
+    "exhaust": "\u25cb",
+    "blast": "\u25b3",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/28"
+  },
+  "Ivory Lagiacrus": {
+    "poison": "\u25b3",
+    "paralysis": "\u25cb",
+    "sleep": "\u25b3",
+    "exhaust": "\u25cb",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/29"
+  },
+  "Abyssal Lagiacrus": {
+    "poison": "\u25b3",
+    "paralysis": "\u25cb",
+    "sleep": "\u25b3",
+    "exhaust": "\u25cb",
+    "blast": "\u25b3",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/30"
+  },
+  "Agnaktor": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25ce",
+    "blast": "\u25ce",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/31"
+  },
+  "Glacial Agnaktor": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25ce",
+    "blast": "\u25ce",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/32"
+  },
+  "Plesioth": {
+    "poison": "\u25ce",
+    "paralysis": "\u25ce",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25b3",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/33"
+  },
+  "Green Plesioth": {
+    "poison": "\u25ce",
+    "paralysis": "\u25ce",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25b3",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/34"
+  },
+  "Zinogre": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25b3",
+    "blast": "\u25ce",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/35"
+  },
+  "Stygian Zinogre": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25b3",
+    "blast": "\u25ce",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/36"
+  },
+  "Barroth": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25ce",
+    "blast": "\u25ce",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/37"
+  },
+  "Jade Barroth": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25ce",
+    "blast": "\u25ce",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/38"
+  },
+  "Uragaan": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25b3",
+    "exhaust": "\u25b3",
+    "blast": "\u25ce",
+    "stun": "\u25b3",
+    "source": "https://mhkita.com/mh3u/monster/39"
+  },
+  "Steel Uragaan": {
+    "poison": "\u25cb",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25b3",
+    "blast": "\u25ce",
+    "stun": "\u25b3",
+    "source": "https://mhkita.com/mh3u/monster/40"
+  },
+  "Duramboros": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25ce",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/41"
+  },
+  "Rust Duramboros": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25ce",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/42"
+  },
+  "Deviljho": {
+    "poison": "\u25ce",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25b3",
+    "blast": "\u25cb",
+    "stun": "\u25b3",
+    "source": "https://mhkita.com/mh3u/monster/43"
+  },
+  "Savage Deviljho": {
+    "poison": "\u25ce",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "\u25b3",
+    "blast": "\u25cb",
+    "stun": "\u25b3",
+    "source": "https://mhkita.com/mh3u/monster/44"
+  },
+  "Brachydios": {
+    "poison": "\u25cb",
+    "paralysis": "\u25cb",
+    "sleep": "\u25cb",
+    "exhaust": "\u25cb",
+    "blast": "\u25b3",
+    "stun": "\u25ce",
+    "source": "https://mhkita.com/mh3u/monster/45"
+  },
+  "Ceadeus": {
+    "poison": "--",
+    "paralysis": "--",
+    "sleep": "--",
+    "exhaust": "--",
+    "blast": "\u25ce",
+    "stun": "--",
+    "source": "https://mhkita.com/mh3u/monster/46"
+  },
+  "Goldbeard Ceadeus": {
+    "poison": "--",
+    "paralysis": "--",
+    "sleep": "--",
+    "exhaust": "--",
+    "blast": "\u25ce",
+    "stun": "--",
+    "source": "https://mhkita.com/mh3u/monster/47"
+  },
+  "Jhen Mohran": {
+    "poison": "--",
+    "paralysis": "--",
+    "sleep": "--",
+    "exhaust": "--",
+    "blast": "\u25ce",
+    "stun": "--",
+    "source": "https://mhkita.com/mh3u/monster/48"
+  },
+  "Hallowed Jhen Mohran": {
+    "poison": "--",
+    "paralysis": "--",
+    "sleep": "--",
+    "exhaust": "--",
+    "blast": "\u25ce",
+    "stun": "--",
+    "source": "https://mhkita.com/mh3u/monster/49"
+  },
+  "Alatreon": {
+    "poison": "\u25b3",
+    "paralysis": "\u25b3",
+    "sleep": "\u25b3",
+    "exhaust": "--",
+    "blast": "\u25cb",
+    "stun": "\u25cb",
+    "source": "https://mhkita.com/mh3u/monster/50"
+  },
+  "Dire Miralis": {
+    "poison": "\u25b3",
+    "paralysis": "--",
+    "sleep": "--",
+    "exhaust": "--",
+    "blast": "\u25ce",
+    "stun": "--",
+    "source": "https://mhkita.com/mh3u/monster/51"
+  }
+}
