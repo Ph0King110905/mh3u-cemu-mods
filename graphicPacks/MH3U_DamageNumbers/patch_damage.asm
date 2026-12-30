@@ -190,7 +190,7 @@ _dnStore:
 lis r11, _dn@ha
 addi r11, r11, _dn@l
 lwz r10, 12(r11)
-clrlwi r8, r10, 28
+rlwinm r8, r10, 0, 28, 31
 slwi r8, r8, 5
 add r8, r11, r8
 addi r10, r10, 1
@@ -211,3 +211,110 @@ mr r3, r29
 b 0x025C7D2C
 
 0x025C7D28 = b _dnHit
+
+_dnBlast:
+stwu r1, -64(r1)
+stw r3, 8(r1)
+stw r4, 12(r1)
+stw r5, 16(r1)
+stw r6, 20(r1)
+stw r7, 24(r1)
+stw r8, 28(r1)
+stw r9, 32(r1)
+stw r10, 36(r1)
+stw r11, 40(r1)
+stw r12, 44(r1)
+cmpwi r29, 0
+ble _dnBlastDone
+lis r11, _dn@ha
+addi r11, r11, _dn@l
+lwz r10, 12(r11)
+rlwinm r8, r10, 0, 28, 31
+slwi r8, r8, 5
+add r8, r11, r8
+addi r10, r10, 1
+stw r31, 20(r8)
+stw r29, 24(r8)
+li r5, 0
+stw r5, 28(r8)
+lwz r5, 0x40(r31)
+stw r5, 32(r8)
+lwz r5, 0x44(r31)
+stw r5, 36(r8)
+lwz r5, 0x48(r31)
+stw r5, 40(r8)
+li r5, -32768
+stw r5, 44(r8)
+stw r10, 16(r8)
+stw r10, 12(r11)
+_dnBlastDone:
+lwz r3, 8(r1)
+lwz r4, 12(r1)
+lwz r5, 16(r1)
+lwz r6, 20(r1)
+lwz r7, 24(r1)
+lwz r8, 28(r1)
+lwz r9, 32(r1)
+lwz r10, 36(r1)
+lwz r11, 40(r1)
+lwz r12, 44(r1)
+addi r1, r1, 64
+mr r3, r31
+b 0x025BAB98
+0x025BAB94 = b _dnBlast
+
+_dnPoison:
+stwu r1, -64(r1)
+stw r3, 8(r1)
+stw r4, 12(r1)
+stw r5, 16(r1)
+stw r6, 20(r1)
+stw r7, 24(r1)
+stw r8, 28(r1)
+stw r9, 32(r1)
+stw r10, 36(r1)
+stw r11, 40(r1)
+stw r12, 44(r1)
+mr r12, r8
+cmpwi r12, 0
+ble _dnPoisonDone
+lis r11, _dn@ha
+addi r11, r11, _dn@l
+lwz r10, 12(r11)
+rlwinm r8, r10, 0, 28, 31
+slwi r8, r8, 5
+add r8, r11, r8
+addi r10, r10, 1
+stw r31, 20(r8)
+stw r12, 24(r8)
+li r5, 0
+stw r5, 28(r8)
+lwz r5, 0x40(r31)
+stw r5, 32(r8)
+lwz r5, 0x44(r31)
+stw r5, 36(r8)
+lwz r5, 0x48(r31)
+stw r5, 40(r8)
+li r5, -32512
+stw r5, 44(r8)
+stw r10, 16(r8)
+stw r10, 12(r11)
+_dnPoisonDone:
+lwz r3, 8(r1)
+lwz r4, 12(r1)
+lwz r5, 16(r1)
+lwz r6, 20(r1)
+lwz r7, 24(r1)
+lwz r8, 28(r1)
+lwz r9, 32(r1)
+lwz r10, 36(r1)
+lwz r11, 40(r1)
+lwz r12, 44(r1)
+addi r1, r1, 64
+mr r3, r31
+b 0x025CBB9C
+0x025CBB98 = b _dnPoison
+
+
+
+

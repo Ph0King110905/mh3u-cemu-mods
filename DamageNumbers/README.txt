@@ -31,3 +31,4 @@ Multiplayer and underwater hunts are untested. Poison and other damage over time
 are not expected to show. Windows may warn about an unknown publisher because
 the program is not signed. DamageNumbers.cs is the full source, and the build
 command is at the top of that file.
+Blast damage appears in orange with a BLAST label. Poison ticks appear in purple.

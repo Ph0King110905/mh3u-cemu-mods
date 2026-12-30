@@ -44,7 +44,7 @@ class Camera {
 }
 
 class Popup {
-    public int Damage, Strength;
+    public int Status; public int Damage, Strength;
     public bool Mine;
     public Vec At;
     public double Shift;
@@ -137,7 +137,7 @@ class Overlay : Form {
             p.Damage = (int)U(a, o + 8);
             p.At = new Vec(F(a, o + 16), F(a, o + 20), F(a, o + 24));
             p.Mine = (info & 255) == 1;
-            p.Strength = (int)(info >> 16 & 255);
+            p.Strength = (int)(info >> 16 & 255); p.Status = (int)(info >> 8 & 255);
             p.Shift = random.NextDouble() * 2 - 1;
             p.Born = DateTime.UtcNow;
             if (p.Damage > 0 && Finite(p.At)) popups.Add(p);
@@ -163,7 +163,7 @@ class Overlay : Form {
         double alpha = age < 0.65 ? 1 : Math.Max(0, 1 - (age - 0.65) / (Life - 0.65));
         int a = (int)(255 * alpha);
         // Hit strength 3 and up is a strong hit, 0 is a bounce.
-        Color ink = !p.Mine ? Color.FromArgb(a, 150, 200, 235)
+        Color ink = p.Status == 128 ? Color.FromArgb(a,255,164,44) : p.Status == 129 ? Color.FromArgb(a,208,130,245) : !p.Mine ? Color.FromArgb(a, 150, 200, 235)
             : p.Strength >= 4 ? Color.FromArgb(a, 255, 122, 48)
             : p.Strength == 3 ? Color.FromArgb(a, 255, 208, 74)
             : p.Strength == 0 ? Color.FromArgb(a, 190, 190, 190)
@@ -177,7 +177,7 @@ class Overlay : Form {
             format.Alignment = StringAlignment.Center;
             format.LineAlignment = StringAlignment.Center;
             edge.LineJoin = LineJoin.Round;
-            path.AddString(p.Damage.ToString(), family, (int)FontStyle.Bold, size, new PointF((float)x, (float)y), format);
+            path.AddString((p.Status == 128 ? "BLAST " : p.Status == 129 ? "POISON " : "") + p.Damage.ToString(), family, (int)FontStyle.Bold, size, new PointF((float)x, (float)y), format);
             g.DrawPath(edge, path);
             g.FillPath(fill, path);
         }

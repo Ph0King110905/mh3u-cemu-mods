@@ -12,7 +12,7 @@ using System.Windows.Forms;
 sealed class MonsterRow {
     public uint Entity, Species, Hp, LastHp;
     public bool Target;
-    public readonly long[] Damage=new long[5], Highest=new long[5], Hits=new long[5];
+    public readonly long[] Damage=new long[5], Highest=new long[5], Hits=new long[5], Status=new long[5];
     public long Total { get { return Damage.Sum(); } }
     public string Label { get { return (Target?"Target • ":"")+"Monster "+Species+" ("+Hp.ToString("N0")+" HP, ID "+Entity+")"; } }
 }
@@ -21,21 +21,21 @@ sealed class QuestSnapshot {
     public List<MonsterRow> Monsters=new List<MonsterRow>();
     static uint U(byte[] b,int i) {return (uint)(b[i]<<24|b[i+1]<<16|b[i+2]<<8|b[i+3]);}
     public static QuestSnapshot Parse(byte[] b) {
-        if(b==null||b.Length!=64+64*96||U(b,0)!=0x51535453||U(b,4)!=0x4D483355||U(b,8)!=1||(U(b,12)&1)!=0)return null;
+        if(b==null||b.Length!=64+64*112||U(b,0)!=0x51535453||U(b,4)!=0x4D483355||U(b,8)!=2||(U(b,12)&1)!=0)return null;
         var s=new QuestSnapshot {Epoch=U(b,16),Phase=U(b,20),StartTimeFrames=U(b,24),LocalSlot=U(b,32),Overflow=U(b,52)};
         for(int i=0;i<64;i++){
-            int at=64+i*96;
+            int at=64+i*112;
             if(U(b,at)==0)continue;
             var m=new MonsterRow{Entity=U(b,at+8),Species=U(b,at+12),Hp=U(b,at+16),LastHp=U(b,at+20)};
             m.Target=((U(b,36)&0x68)==8&&m.Species==U(b,40))||((U(b,44)&0x68)==8&&m.Species==U(b,48));
-            for(int p=0;p<5;p++){m.Damage[p]=U(b,at+24+4*p);m.Highest[p]=U(b,at+44+4*p);m.Hits[p]=U(b,at+64+4*p);}
+            for(int p=0;p<5;p++){m.Damage[p]=U(b,at+24+4*p);m.Highest[p]=U(b,at+44+4*p);m.Hits[p]=U(b,at+64+4*p);m.Status[p]=U(b,at+84+4*p);}
             if(m.Total>0&&m.Hp>0)s.Monsters.Add(m);
         }
         return s;
     }
     public MonsterRow Combine(IEnumerable<MonsterRow> rows) {
         var total=new MonsterRow();
-        foreach(var row in rows){total.Hp+=row.Hp;for(int i=0;i<5;i++){total.Damage[i]+=row.Damage[i];total.Highest[i]=Math.Max(total.Highest[i],row.Highest[i]);total.Hits[i]+=row.Hits[i];}}
+        foreach(var row in rows){total.Hp+=row.Hp;for(int i=0;i<5;i++){total.Damage[i]+=row.Damage[i];total.Highest[i]=Math.Max(total.Highest[i],row.Highest[i]);total.Hits[i]+=row.Hits[i];total.Status[i]+=row.Status[i];}}
         return total;
     }
 }
@@ -60,7 +60,7 @@ sealed class DamageChart : Control {
                 float y=49+p*57;
                 if(Row.Hits[p]==0&&p==4)continue;
                 double share=Row.Total==0?0:Row.Damage[p]*100.0/Row.Total;
-                g.DrawString(Player(p,LocalSlot),font,white,18,y+3);
+                g.DrawString(Player(p,LocalSlot),font,white,18,y+3);g.DrawString("Status: "+Row.Status[p].ToString("N0"),font,muted,18,y+26);
                 using(var rail=new SolidBrush(Color.FromArgb(63,74,86)))g.FillRectangle(rail,175,y+28,track,7);
                 using(var brush=new SolidBrush(Colors[p]))g.FillRectangle(brush,175,y+28,(float)(track*share/100),7);
                 g.DrawString(Row.Damage[p].ToString("N0")+"  •  "+share.ToString("0.0")+"%",bold,white,175,y);
@@ -71,7 +71,7 @@ sealed class DamageChart : Control {
     }
 }
 sealed class QuestWindow : Form {
-    const int SizeBytes=64+64*96;
+    const int SizeBytes=64+64*112;
     [DllImport("kernel32.dll")]static extern IntPtr OpenProcess(int access,bool inherit,int id);
     [DllImport("kernel32.dll")]static extern bool ReadProcessMemory(IntPtr h,IntPtr address,byte[] data,IntPtr length,out IntPtr read);
     [DllImport("kernel32.dll")]static extern bool CloseHandle(IntPtr h);
@@ -98,7 +98,7 @@ sealed class QuestWindow : Form {
         export.Text="Save CSV";export.SetBounds(718,103,136,32);export.Enabled=false;export.Click+=delegate{Export();};
         summary.Font=new Font("Segoe UI",12,FontStyle.Bold);summary.SetBounds(24,146,830,34);
         chart.SetBounds(24,183,830,335);chart.Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right;
-        note.Text="Damage records include overkill. Percentage of max HP and recorded damage share are separate; status and uncaptured network damage may be absent.";note.ForeColor=Color.LightSlateGray;note.SetBounds(24,535,830,45);note.Anchor=AnchorStyles.Bottom|AnchorStyles.Left|AnchorStyles.Right;
+        note.Text="Damage records include overkill. Percentage of max HP and recorded damage share are separate; status ownership uses the latest recorded buildup; uncaptured network damage may be absent.";note.ForeColor=Color.LightSlateGray;note.SetBounds(24,535,830,45);note.Anchor=AnchorStyles.Bottom|AnchorStyles.Left|AnchorStyles.Right;
         ClientSize=new Size(880,590);
         Controls.AddRange(new Control[]{title,subtitle,targets,export,summary,chart,note});
         tray.Icon=SystemIcons.Application;tray.Text="MH3U Quest Stats";tray.Visible=true;tray.DoubleClick+=delegate{Show();Activate();};
@@ -166,15 +166,15 @@ sealed class QuestWindow : Form {
         var r=Selection();chart.Row=r;chart.LocalSlot=recent==null?99:recent.LocalSlot;chart.Invalidate();export.Enabled=r!=null&&r.Total>0;
         summary.Text=r==null?"":r.Total.ToString("N0")+" recorded damage   •   "+r.Highest.Max().ToString("N0")+" highest hit   •   "+r.Hits.Sum().ToString("N0")+" hits";
         if(recent!=null&&recent.Overflow!=0)note.Text="Monster tracking capacity exceeded; summary is incomplete.";
-        else note.Text="Damage records include overkill. Percentage of max HP and damage share are separate; status and uncaptured network damage may be absent.";
+        else note.Text="Damage records include overkill. Percentage of max HP and damage share are separate; status ownership uses the latest recorded buildup; uncaptured network damage may be absent.";
     }
     void Export(){
         var row=Selection();if(row==null)return;
         using(var d=new SaveFileDialog{Filter="CSV file|*.csv",FileName="MH3U-hunt-"+recent.Epoch+"-damage.csv"}){
             if(d.ShowDialog()!=DialogResult.OK)return;
             using(var f=new StreamWriter(d.FileName)){
-                f.WriteLine("Player,RecordedDamage,BiggestHit,Hits,DamageSharePercent,MaxHPPercent");
-                for(int p=0;p<5;p++)f.WriteLine(String.Join(",",new[]{DamageChart.Player(p,recent.LocalSlot),row.Damage[p].ToString(),row.Highest[p].ToString(),row.Hits[p].ToString(),(row.Total==0?0:row.Damage[p]*100.0/row.Total).ToString("0.00",CultureInfo.InvariantCulture),(row.Hp==0?0:row.Damage[p]*100.0/row.Hp).ToString("0.00",CultureInfo.InvariantCulture)}));
+                f.WriteLine("Player,RecordedDamage,StatusDamage,BiggestHit,Hits,DamageSharePercent,MaxHPPercent");
+                for(int p=0;p<5;p++)f.WriteLine(String.Join(",",new[]{DamageChart.Player(p,recent.LocalSlot),row.Damage[p].ToString(),row.Status[p].ToString(),row.Highest[p].ToString(),row.Hits[p].ToString(),(row.Total==0?0:row.Damage[p]*100.0/row.Total).ToString("0.00",CultureInfo.InvariantCulture),(row.Hp==0?0:row.Damage[p]*100.0/row.Hp).ToString("0.00",CultureInfo.InvariantCulture)}));
             }
         }
     }
@@ -183,7 +183,7 @@ sealed class QuestWindow : Form {
         SetProcessDPIAware();Application.EnableVisualStyles();
         if(args.Length>0&&args[0]=="--self-test"){
             var b=new byte[SizeBytes];Action<int,uint> put=(i,v)=>{b[i]=(byte)(v>>24);b[i+1]=(byte)(v>>16);b[i+2]=(byte)(v>>8);b[i+3]=(byte)v;};
-            put(0,0x51535453);put(4,0x4D483355);put(8,1);put(16,1);put(20,2);put(36,8);put(40,3);put(64,1);put(76,3);put(80,2000);put(88,1000);put(92,500);put(108,301);put(112,199);put(128,5);put(132,3);
+            put(0,0x51535453);put(4,0x4D483355);put(8,2);put(16,1);put(20,2);put(36,8);put(40,3);put(64,1);put(76,3);put(80,2000);put(88,1000);put(92,500);put(108,301);put(112,199);put(128,5);put(132,3);
             var q=QuestSnapshot.Parse(b);var t=q.Combine(q.Monsters);
             if(t.Total!=1500||t.Hp!=2000||t.Highest.Max()!=301||!q.Monsters[0].Target||t.Damage[0]*100/t.Hp!=50)throw new Exception("Report self-test failed");
             using(var w=new QuestWindow(null)){w.timer.Stop();w.recent=q;w.targets.Items.Add("All quest targets");w.targets.SelectedIndex=0;w.Render();}
@@ -201,3 +201,4 @@ sealed class QuestWindow : Form {
         }
     }
 }
+
